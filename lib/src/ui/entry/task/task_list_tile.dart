@@ -1,0 +1,99 @@
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:taskit/src/data/constants/member_role.dart';
+import 'package:taskit/src/data/models/task/task.dart';
+import 'package:taskit/src/extensions/entry_extensions.dart';
+import 'package:taskit/src/extensions/kt_extensions.dart';
+import 'package:taskit/src/extensions/string_extensions.dart';
+import 'package:taskit/src/widgets/expression_icon.dart';
+import 'package:timeago/timeago.dart' as timeago;
+
+class TaskListTile extends StatelessWidget {
+  const TaskListTile({
+    super.key,
+    this.unreadComment = true,
+    required this.onTap,
+    required this.task,
+  });
+
+  final bool unreadComment;
+  final VoidCallback onTap;
+  final Task task;
+
+  @override
+  Widget build(BuildContext context) {
+    final assignee =
+        task.members.firstWhereOrNull((e) => e.role == MemberRole.assignee);
+
+    return ListTile(
+      onTap: onTap,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+      leading: ExpressionIcon(
+        bgColor: Color(0xFFF44336),
+        emoji: task.emoticon.toEmoji(),
+        initial: assignee?.name.initials() ?? '',
+        followUpCount: task.followUpCount,
+        size: 48,
+        onTap: (){
+
+        },
+      ),
+      horizontalTitleGap: 6,
+      title: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            task.title,
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+          ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              if (unreadComment)
+                Container(
+                  width: 16,
+                  height: 6,
+                  decoration: const BoxDecoration(
+                      color: Colors.blue, shape: BoxShape.circle),
+                ),
+              Text(
+                timeago.format(task.createdDate),
+                style: Theme.of(context)
+                    .textTheme
+                    .labelSmall
+                    ?.copyWith(color: unreadComment ? Colors.blue : null),
+              ),
+            ],
+          ),
+        ],
+      ),
+      subtitle: Row(
+        children: [
+          Expanded(
+            child: Text(
+              task.description,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ),
+          const Gap(4),
+          const Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Icon(LucideIcons.messageCircleReply, size: 20),
+              Gap(4),
+              Text('2 hours'),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

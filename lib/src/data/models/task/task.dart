@@ -1,0 +1,38 @@
+import 'package:taskit/src/data/models/task/entry.dart';
+
+import '../../constants/entry_status.dart';
+import '../tag/tag.dart';
+import 'task_follow_up.dart';
+
+class Task extends TEntry {
+  final TaskFollowUp followUp;
+  final Tag? tag;
+  final int followUpCount;
+
+  const Task({
+    this.tag,
+    this.followUp = const TaskFollowUp(),
+    this.followUpCount = 0,
+    required super.id,
+    required super.title,
+    super.description = '',
+    required super.createdDate,
+    required super.dueDate,
+    super.emoticon,
+    super.haveUnreadEvent = false,
+    super.status = EntryStatus.open,
+    super.members = const [],
+    super.messages = const [],
+  });
+}
+
+//1. Task Emoticons
+//
+// 2. Task Age Calculation in 'days'
+// - 'current date and time' minus 'date and time of creation'. This is only for Open tasks.
+//
+// 3. Performance Benchmark: While onboarding any employee, set monthly benchmarks on three metrics for each employee
+//
+// - # of open tasks less than X
+// - % of Poorly Closed tasks less than Y%
+// - Avg age of open tasks less than Z days

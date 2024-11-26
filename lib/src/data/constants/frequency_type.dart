@@ -1,0 +1,1 @@
+enum FrequencyType { hour, day, week, month }

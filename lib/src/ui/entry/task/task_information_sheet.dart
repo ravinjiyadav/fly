@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:taskit/src/branding/widgets/sheet_appbar.dart';
+import 'package:taskit/src/data/models/task/task.dart';
+import 'package:taskit/src/extensions/date_extensions.dart';
+import 'package:taskit/src/utils/recase.dart';
+
+class TaskInformationSheet extends StatelessWidget {
+  const TaskInformationSheet({super.key, required this.task});
+
+  final Task task;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: const SheetAppbar(title: 'Info'),
+      body: ListView(
+        children: [
+          const Gap(16),
+          Row(
+            children: [
+              Expanded(
+                child: ListTile(
+                  dense: true,
+                  leading: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color:
+                            Theme.of(context).colorScheme.surfaceContainerLow,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        LucideIcons.calendar,
+                        size: 20,
+                      )),
+                  title: Text(task.dueDate.displayFormat()),
+                ),
+              ),
+              if (task.tag != null)
+                Expanded(
+                  child: ListTile(
+                    dense: true,
+                    leading: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color:
+                            Theme.of(context).colorScheme.surfaceContainerLow,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        LucideIcons.tag,
+                        size: 20,
+                      ),
+                    ),
+                    title: Text(task.tag!.label),
+                  ),
+                ),
+            ],
+          ),
+          ListTile(
+            dense: true,
+            leading: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                LucideIcons.messageCircleReply,
+                size: 20,
+              ),
+            ),
+            title: const Text('Need Update Every 3 Hours'),
+          ),
+          for (final member in task.members)
+            ListTile(
+              dense: true,
+              title: Text(member.name),
+              trailing: Text(member.role.name.titleCase),
+            )
+        ],
+      ),
+    );
+  }
+}
