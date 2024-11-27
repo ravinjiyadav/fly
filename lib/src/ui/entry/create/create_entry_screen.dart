@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:gap/gap.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:taskit/src/branding/spacings.dart';
 import 'package:taskit/src/branding/widgets/accordion_list_tile.dart';
 import 'package:taskit/src/branding/widgets/fly_switch.dart';
+import 'package:taskit/src/data/models/tag/tag.dart';
 import 'package:taskit/src/data/models/task/entry.dart';
 import 'package:taskit/src/extensions/date_extensions.dart';
 import 'package:taskit/src/ui/entry/widgets/entry_role_view.dart';
@@ -20,8 +22,8 @@ import '../../../data/models/notice/notice.dart';
 import '../../../data/models/task/task.dart';
 import '../widgets/due_date_dialog.dart';
 
-class EntryCreateScreen extends StatefulWidget {
-  const EntryCreateScreen({
+class CreateEntryScreen extends StatefulWidget {
+  const CreateEntryScreen({
     super.key,
     this.entry,
   });
@@ -29,10 +31,10 @@ class EntryCreateScreen extends StatefulWidget {
   final TEntry? entry;
 
   @override
-  State<EntryCreateScreen> createState() => _EntryCreateScreenState();
+  State<CreateEntryScreen> createState() => _CreateEntryScreenState();
 }
 
-class _EntryCreateScreenState extends State<EntryCreateScreen> {
+class _CreateEntryScreenState extends State<CreateEntryScreen> {
   List<Member> members = [];
   DateTime dueDate = DateTime.now();
   bool isNotice = false;
@@ -44,6 +46,7 @@ class _EntryCreateScreenState extends State<EntryCreateScreen> {
   late TextEditingController descriptionController;
   late TextEditingController positiveActionController;
   late TextEditingController negativeActionController;
+  Tag? tag;
 
   @override
   void initState() {
@@ -63,6 +66,7 @@ class _EntryCreateScreenState extends State<EntryCreateScreen> {
       emoticon = task.emoticon;
       members = task.members;
       dueDate = task.dueDate;
+      tag = task.tag;
     }
 
     if (widget.entry is Notice) {
@@ -245,71 +249,75 @@ class _EntryCreateScreenState extends State<EntryCreateScreen> {
                         ),
                         onTap: _onConsentToggled,
                       ),
-                      ListTile(
-                        dense: true,
-                        leading: Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .surfaceContainerLow,
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              LucideIcons.signature,
-                              size: 20,
-                            )),
-                        title: const Text('Mandatory Acceptance'),
-                        trailing: FlySwitch(
-                          value: mandatoryAcceptance,
-                          onChanged: (bool changed) {
-                            _onAcceptanceToggled();
-                          },
+                      if (consentNeeded) ...[
+                        ListTile(
+                          dense: true,
+                          leading: Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .surfaceContainerLow,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                LucideIcons.signature,
+                                size: 20,
+                              )),
+                          title: const Text('Mandatory Acceptance'),
+                          trailing: FlySwitch(
+                            value: mandatoryAcceptance,
+                            onChanged: (bool changed) {
+                              _onAcceptanceToggled();
+                            },
+                          ),
+                          onTap: _onAcceptanceToggled,
                         ),
-                        onTap: _onAcceptanceToggled,
-                      ),
-                      AccordionListTile(
-                        margin: EdgeInsets.symmetric(horizontal: 8),
-                        leading: Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .surfaceContainerLow,
-                              shape: BoxShape.circle,
+                        AccordionListTile(
+                          margin: EdgeInsets.symmetric(horizontal: 8),
+                          leading: Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .surfaceContainerLow,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                LucideIcons.wholeWord,
+                                size: 20,
+                              )),
+                          title: Text('Action Texts'),
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 8.0),
+                            child: Row(
+                              children: [
+                                Gap(16),
+                                Expanded(
+                                    child: TextField(
+                                  decoration: InputDecoration(
+                                      floatingLabelBehavior:
+                                          FloatingLabelBehavior.auto,
+                                      hintText: 'Accept',
+                                      labelText: 'Positive'),
+                                )),
+                                if (!mandatoryAcceptance) ...[
+                                  Gap(16),
+                                  Expanded(
+                                      child: TextField(
+                                    decoration: InputDecoration(
+                                        floatingLabelBehavior:
+                                            FloatingLabelBehavior.auto,
+                                        hintText: 'Decline',
+                                        labelText: 'Negative'),
+                                  )),
+                                ],
+                                Gap(16),
+                              ],
                             ),
-                            child: const Icon(
-                              LucideIcons.wholeWord,
-                              size: 20,
-                            )),
-                        title: Text('Action Texts'),
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 8.0),
-                          child: Row(
-                            children: [
-                              Gap(16),
-                              Expanded(
-                                  child: TextField(
-                                decoration: InputDecoration(
-                                    floatingLabelBehavior:
-                                        FloatingLabelBehavior.auto,
-                                    hintText: 'Accept',
-                                    labelText: 'Positive'),
-                              )),
-                              Gap(16),
-                              Expanded(
-                                  child: TextField(
-                                decoration: InputDecoration(
-                                    floatingLabelBehavior:
-                                        FloatingLabelBehavior.auto,
-                                    hintText: 'Decline',
-                                    labelText: 'Negative'),
-                              )),
-                              Gap(16),
-                            ],
                           ),
                         ),
-                      ),
+                      ],
                     ],
                     ListTile(
                       dense: true,
@@ -337,24 +345,40 @@ class _EntryCreateScreenState extends State<EntryCreateScreen> {
             itemBuilder: (context, index) {
               final member = members[index];
 
-              return ListTile(
-                dense: true,
-                leading: CircleAvatar(
-                  radius: 14,
-                  child: Text(
-                    member.name.characters.take(2).toString().toUpperCase(),
-                    style: Theme.of(context).textTheme.labelSmall,
-                  ),
+              return Slidable(
+                key: UniqueKey(),
+                endActionPane: ActionPane(
+                  motion: const ScrollMotion(),
+                  dismissible: DismissiblePane(onDismissed: () {}),
+                  children: [
+                    SlidableAction(
+                      onPressed: (_){},
+                      backgroundColor: Theme.of(context).colorScheme.errorContainer,
+                      foregroundColor:  Theme.of(context).colorScheme.onErrorContainer,
+                      icon: AppIcons.delete,
+                      label: 'Delete',
+                    ),
+                  ],
                 ),
-                title: Text(member.name),
-                trailing: MemberRoleView(
-                  role: member.role,
-                  onChanged: (MemberRole changed) {
-                    setState(() {
-                      members.removeAt(index);
-                      members.insert(index, member.copyWith(role: changed));
-                    });
-                  },
+                child: ListTile(
+                  dense: true,
+                  leading: CircleAvatar(
+                    radius: 14,
+                    child: Text(
+                      member.name.characters.take(2).toString().toUpperCase(),
+                      style: Theme.of(context).textTheme.labelSmall,
+                    ),
+                  ),
+                  title: Text(member.name),
+                  trailing: MemberRoleView(
+                    role: member.role,
+                    onChanged: (MemberRole changed) {
+                      setState(() {
+                        members.removeAt(index);
+                        members.insert(index, member.copyWith(role: changed));
+                      });
+                    },
+                  ),
                 ),
               );
             },

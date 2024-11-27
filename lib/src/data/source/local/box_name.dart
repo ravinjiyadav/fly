@@ -4,7 +4,11 @@ import 'hive_store.dart';
 import 'local_store.dart';
 
 enum BoxName {
-  task,member,notice,tag,
+  appSettings,
+  task,
+  member,
+  notice,
+  tag,
 }
 
 extension BoxNameX on BoxName {
@@ -13,6 +17,10 @@ extension BoxNameX on BoxName {
   }
 
   Future<Box<E>> openBox<E>() {
-    return Hive.openBox(name);
+    if (Hive.isBoxOpen(name)) {
+      return Future.value(Hive.box<E>(name));
+    }
+
+    return Hive.openBox<E>(name);
   }
 }

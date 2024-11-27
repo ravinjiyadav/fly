@@ -191,14 +191,9 @@ class _WhatsAppChatBoxState extends State<WhatsAppChatBox>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
+    return Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          const Expanded(
-            child: Center(
-              child: Text("Messages"),
-            ),
-          ),
           Container(
             padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
             color: Colors.black12,
@@ -263,7 +258,7 @@ class _WhatsAppChatBoxState extends State<WhatsAppChatBox>
           ),
           if (_isAttachmentMenuVisible) _buildAttachmentMenu(),
         ],
-      ),
-    );
+      )
+    ;
   }
 }

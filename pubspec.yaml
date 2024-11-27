@@ -28,6 +28,8 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  app_manager:
+    path: packages/app_manager
   cached_network_image: ^3.3.1
   connectivity_plus: ^6.0.3
   dio: ^5.5.0+1

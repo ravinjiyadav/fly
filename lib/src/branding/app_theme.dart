@@ -1,4 +1,5 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -12,23 +13,24 @@ class AppTheme {
   ThemeData light() {
     return FlexThemeData.light(
       scheme: FlexScheme.bahamaBlue,
-      surfaceMode: FlexSurfaceMode.levelSurfacesLowScaffold,
-      blendLevel: 7,
+      appBarStyle: FlexAppBarStyle.surface,
       subThemesData: const FlexSubThemesData(
+        interactionEffects: true,
+        tintedDisabledControls: true,
+        useM2StyleDividerInM3: true,
+        adaptiveInputDecoratorRadius: FlexAdaptive.all(),
         blendOnLevel: 10,
         blendOnColors: false,
         chipRadius: 16,
         inputDecoratorIsFilled: false,
         useMaterial3Typography: true,
-        useM2StyleDividerInM3: true,
         alignedDropdown: true,
         useInputDecoratorThemeInDialogs: true,
         navigationBarBackgroundSchemeColor: SchemeColor.surfaceContainer,
         tabBarDividerColor: Color(0x00000000),
       ),
       visualDensity: FlexColorScheme.comfortablePlatformDensity,
-      useMaterial3: true,
-      swapLegacyOnMaterial3: true,
+      cupertinoOverrideTheme: const CupertinoThemeData(applyThemeToAll: true),
       fontFamily: GoogleFonts.notoSans().fontFamily,
     );
   }

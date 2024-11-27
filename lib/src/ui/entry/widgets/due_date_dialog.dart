@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:taskit/src/branding/widgets/app_list_tile.dart';
 import 'package:taskit/src/data/models/task/pickable_date.dart';
@@ -36,7 +37,7 @@ class DueDateDialog extends StatelessWidget {
         children: [
           Text('Due Date', style: Theme.of(context).textTheme.bodyLarge),
           TextButton(
-            onPressed: () {},
+            onPressed: () => context.pop(),
             child: const Text('Close'),
           ),
         ],

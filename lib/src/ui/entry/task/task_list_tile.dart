@@ -1,3 +1,4 @@
+import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -30,14 +31,13 @@ class TaskListTile extends StatelessWidget {
       onTap: onTap,
       contentPadding: const EdgeInsets.symmetric(horizontal: 12),
       leading: ExpressionIcon(
-        bgColor: Color(0xFFF44336),
+        bgColor:
+            task.tag?.color.toColor ?? Theme.of(context).colorScheme.primary,
         emoji: task.emoticon.toEmoji(),
         initial: assignee?.name.initials() ?? '',
         followUpCount: task.followUpCount,
         size: 48,
-        onTap: (){
-
-        },
+        onTap: () {},
       ),
       horizontalTitleGap: 6,
       title: Row(
