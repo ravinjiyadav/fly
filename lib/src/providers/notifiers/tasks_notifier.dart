@@ -11,6 +11,17 @@ import 'package:taskit/src/providers/box_providers.dart';
 final tasksProvider =
     NotifierProvider<TasksNotifier, List<Task>>(TasksNotifier.new);
 
+final taskProvider = StateProvider.autoDispose.family<Task?, int>((ref, id) {
+  final tasks = ref.watch(tasksProvider);
+
+  final index = tasks.indexWhere((t) => t.id == id);
+  if (index == -1) {
+    return null;
+  }
+
+  return tasks[index];
+});
+
 class TasksNotifier extends Notifier<List<Task>> {
   @override
   List<Task> build() {
@@ -40,8 +51,20 @@ class TasksNotifier extends Notifier<List<Task>> {
           ),
         ],
       ),
-
     ];
-    return [...tasks,...box.all()];
+    return [...tasks, ...box.all()];
+  }
+
+  void addDraft(Task task) {
+    // save to box
+    final list = state.toList();
+    final index = list.indexWhere((t) => t.id == task.id);
+    if (index != -1) {
+      list.removeAt(index);
+      list.insert(index, task);
+      state = list;
+    } else {
+      state = [task, ...state];
+    }
   }
 }

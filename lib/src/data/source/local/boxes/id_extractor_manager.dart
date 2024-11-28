@@ -1,5 +1,5 @@
 import 'package:taskit/src/data/models/member/member.dart';
-import 'package:taskit/src/data/models/notice/notice.dart';
+import 'package:taskit/src/data/models/task/notice.dart';
 import 'package:taskit/src/data/models/task/task.dart';
 
 class IdExtractorManager {

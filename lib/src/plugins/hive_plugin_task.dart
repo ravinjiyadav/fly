@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:taskit/src/data/models/app_settings/app_settings.dart';
 import 'package:taskit/src/data/models/member/member.dart';
-import 'package:taskit/src/data/models/notice/notice.dart';
+import 'package:taskit/src/data/models/task/notice.dart';
 import 'package:taskit/src/data/models/tag/tag.dart';
 import 'package:taskit/src/data/models/task/task.dart';
 import 'package:taskit/src/data/source/local/box_name.dart';

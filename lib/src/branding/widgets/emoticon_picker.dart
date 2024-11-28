@@ -44,7 +44,7 @@ class _EmoticonPickerState extends State<EmoticonPicker> {
             onPressed: () {
               setState(() {
                 value = option;
-                // widget.onChanged?.call(option);
+                widget.onPicked.call(option);
               });
             },
           ),

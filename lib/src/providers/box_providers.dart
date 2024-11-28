@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/data/models/app_settings/app_settings.dart';
 import 'package:taskit/src/data/models/member/member.dart';
-import 'package:taskit/src/data/models/notice/notice.dart';
+import 'package:taskit/src/data/models/task/notice.dart';
 import 'package:taskit/src/data/models/tag/tag.dart';
 import 'package:taskit/src/data/source/local/box_name.dart';
 import 'package:taskit/src/data/source/local/boxes/settings/app_settings_box.dart';

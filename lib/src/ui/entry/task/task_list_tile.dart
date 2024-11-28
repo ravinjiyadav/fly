@@ -2,6 +2,7 @@ import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:taskit/src/data/constants/entry_status.dart';
 import 'package:taskit/src/data/constants/member_role.dart';
 import 'package:taskit/src/data/models/task/task.dart';
 import 'package:taskit/src/extensions/entry_extensions.dart';
@@ -32,7 +33,7 @@ class TaskListTile extends StatelessWidget {
       contentPadding: const EdgeInsets.symmetric(horizontal: 12),
       leading: ExpressionIcon(
         bgColor:
-            task.tag?.color.toColor ?? Theme.of(context).colorScheme.primary,
+            task.tag?.color.toColor ?? Theme.of(context).colorScheme.secondary,
         emoji: task.emoticon.toEmoji(),
         initial: assignee?.name.initials() ?? '',
         followUpCount: task.followUpCount,
@@ -82,16 +83,25 @@ class TaskListTile extends StatelessWidget {
             ),
           ),
           const Gap(4),
-          const Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Icon(LucideIcons.messageCircleReply, size: 20),
-              Gap(4),
-              Text('2 hours'),
-            ],
-          ),
+          if (task.status == EntryStatus.draft)
+            Text(
+              'Drafted',
+              style: Theme.of(context)
+                  .textTheme
+                  .labelSmall
+                  ?.copyWith(color: Theme.of(context).colorScheme.secondary),
+            )
+          else
+            const Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Icon(LucideIcons.messageCircleReply, size: 20),
+                Gap(4),
+                Text('2 hours'),
+              ],
+            ),
         ],
       ),
     );

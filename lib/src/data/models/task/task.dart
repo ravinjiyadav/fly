@@ -1,10 +1,11 @@
+import 'package:equatable/equatable.dart';
 import 'package:taskit/src/data/models/task/entry.dart';
 
 import '../../constants/entry_status.dart';
 import '../tag/tag.dart';
 import 'task_follow_up.dart';
 
-class Task extends TEntry {
+class Task extends TEntry with EquatableMixin {
   final TaskFollowUp followUp;
   final Tag? tag;
   final int followUpCount;
@@ -24,6 +25,23 @@ class Task extends TEntry {
     super.members = const [],
     super.messages = const [],
   });
+
+  @override
+  List<Object?> get props => [
+        followUp,
+        tag,
+        followUpCount,
+        id,
+        title,
+        description,
+        emoticon,
+        createdDate,
+        dueDate,
+        members,
+        status,
+        haveUnreadEvent,
+        messages,
+      ];
 }
 
 //1. Task Emoticons

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:taskit/src/data/models/notice/notice.dart';
+import 'package:taskit/src/data/models/task/notice.dart';
 import 'package:taskit/src/extensions/entry_extensions.dart';
 import 'package:taskit/src/widgets/expression_icon.dart';
 import 'package:timeago/timeago.dart' as timeago;

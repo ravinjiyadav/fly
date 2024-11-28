@@ -9,10 +9,12 @@ class MemberRoleView extends StatefulWidget {
     super.key,
     this.role,
     required this.onChanged,
+    this.isNotice = false,
   });
 
   final MemberRole? role;
   final ValueChanged<MemberRole> onChanged;
+  final bool isNotice;
 
   @override
   State<MemberRoleView> createState() => _MemberRoleViewState();
@@ -35,7 +37,7 @@ class _MemberRoleViewState extends State<MemberRoleView> {
             fontWeight: FontWeight.w600,
           ),
       MemberRole.viewer => Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: Theme.of(context).textTheme.bodyMedium?.color,
+            color: Theme.of(context).colorScheme.primary,
           ),
       _ => Theme.of(context).textTheme.bodySmall?.copyWith(
             color: AppColors.crimsonRed,
@@ -55,7 +57,8 @@ class _MemberRoleViewState extends State<MemberRoleView> {
           role = switch (role) {
             MemberRole.assignee => MemberRole.viewer,
             MemberRole.viewer => MemberRole.reviewer,
-            MemberRole.reviewer => MemberRole.assignee,
+            MemberRole.reviewer =>
+              widget.isNotice ? MemberRole.viewer : MemberRole.assignee,
             MemberRole.owner => MemberRole.assignee,
           };
           widget.onChanged.call(role);

@@ -1,3 +1,4 @@
+import 'package:taskit/src/data/constants/entry_status.dart';
 import 'package:taskit/src/data/models/task/entry.dart';
 
 class Notice extends TEntry {
@@ -18,6 +19,7 @@ class Notice extends TEntry {
     required super.dueDate,
     super.emoticon,
     super.haveUnreadEvent = false,
+    super.status = EntryStatus.open,
     super.members,
     super.messages,
   });

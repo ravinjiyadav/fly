@@ -3,7 +3,7 @@ import 'package:gap/gap.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:taskit/src/branding/spacings.dart';
 import 'package:taskit/src/branding/widgets/sheet_appbar.dart';
-import 'package:taskit/src/data/models/notice/notice.dart';
+import 'package:taskit/src/data/models/task/notice.dart';
 import 'package:taskit/src/extensions/date_extensions.dart';
 import 'package:taskit/src/utils/recase.dart';
 

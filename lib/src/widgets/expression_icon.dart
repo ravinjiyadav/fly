@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ExpressionIcon extends StatelessWidget {
-  final Color bgColor;
+  final Color? bgColor;
   final String emoji;
   final String initial;
   final double size;
@@ -11,10 +11,10 @@ class ExpressionIcon extends StatelessWidget {
 
   const ExpressionIcon({
     super.key,
-    required this.bgColor,
     required this.emoji,
     required this.initial,
     required this.onTap,
+    this.bgColor,
     this.size = 48.0,
     this.followUpCount = 0,
   });
@@ -35,7 +35,7 @@ class ExpressionIcon extends StatelessWidget {
               height: size,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: bgColor),
+                border: bgColor != null ? Border.all(color: bgColor!) : null,
               ),
               child: FittedBox(
                 child: Text(
@@ -43,24 +43,25 @@ class ExpressionIcon extends StatelessWidget {
                 ),
               ),
             ),
-            Positioned(
-              left: -2,
-              top: -2,
-              child: Container(
-                padding: const EdgeInsets.all(3),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: bgColor,
-                ),
-                child: Text(
-                  initial.toUpperCase(),
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: Colors.white,
-                        fontSize: 8,
-                      ),
+            if (initial.isNotEmpty)
+              Positioned(
+                left: -2,
+                top: -2,
+                child: Container(
+                  padding: const EdgeInsets.all(3),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: bgColor ?? Theme.of(context).colorScheme.secondary,
+                  ),
+                  child: Text(
+                    initial.toUpperCase(),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: Colors.white,
+                          fontSize: 8,
+                        ),
+                  ),
                 ),
               ),
-            ),
             if (followUpCount > 0)
               Align(
                 alignment: Alignment.bottomCenter,

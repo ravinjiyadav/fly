@@ -6,7 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/branding/spacings.dart';
-import 'package:taskit/src/data/models/notice/notice.dart';
+import 'package:taskit/src/data/models/task/notice.dart';
 import 'package:taskit/src/extensions/entry_extensions.dart';
 import 'package:taskit/src/router/route_paths.dart';
 import 'package:taskit/src/ui/entry/notice/detail/notice_information_sheet.dart';

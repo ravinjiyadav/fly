@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/data/constants/emoticon.dart';
 import 'package:taskit/src/data/models/member/member.dart';
-import 'package:taskit/src/data/models/notice/notice.dart';
+import 'package:taskit/src/data/models/task/notice.dart';
 import 'package:taskit/src/providers/box_providers.dart';
 
 final noticesProvider =
@@ -71,5 +71,10 @@ class NoticesNotifier extends Notifier<List<Notice>> {
         mandatoryAcceptance: false,
       ),
     ];
+  }
+
+  void addDraft(Notice notice) {
+    // save to box
+    state = [notice, ...state];
   }
 }

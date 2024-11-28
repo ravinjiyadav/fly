@@ -1,48 +1,60 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/data/models/task/task.dart';
 import 'package:taskit/src/extensions/entry_extensions.dart';
+import 'package:taskit/src/providers/notifiers/tasks_notifier.dart';
+import 'package:taskit/src/router/route_paths.dart';
 import 'package:taskit/src/ui/chat/chat_list_view.dart';
 
 import '../widgets/whatsapp_chat_box.dart';
 import 'task_information_sheet.dart';
 
-class TaskDetailScreen extends StatefulWidget {
+class TaskDetailScreen extends ConsumerStatefulWidget {
   const TaskDetailScreen({super.key, required this.task});
 
   final Task task;
 
   @override
-  State<TaskDetailScreen> createState() => _TaskDetailScreenState();
+  ConsumerState<TaskDetailScreen> createState() => _TaskDetailScreenState();
 }
 
-class _TaskDetailScreenState extends State<TaskDetailScreen> {
+class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
   @override
   Widget build(BuildContext context) {
+    final task = ref.watch(taskProvider(widget.task.id));
+
+    if (task == null) {
+      return const Scaffold(
+        body: Center(
+          child: Text('Task Not Found!'),
+        ),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
         title: InkWell(
           onTap: () {
-            // Navigator.of(context).push(MaterialPageRoute(builder: (_) {
-            //   return TaskCreateScreen(task: widget.task);
-            // }));
+            context.pushNamed(RoutePath.createEntry, extra: task);
           },
           child: Row(
             children: [
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  widget.task.emoticon.toEmoji(),
+                  task.emoticon.toEmoji(),
                   style: TextStyle(
                     fontSize: Theme.of(context).textTheme.titleLarge?.fontSize,
                   ),
                 ),
               ),
-              Gap(4),
-              Flexible(child: Text(widget.task.title)),
+              const Gap(4),
+              Flexible(child: Text(task.title)),
             ],
           ),
         ),
@@ -52,10 +64,10 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
               showCupertinoModalBottomSheet(
                   context: context,
                   builder: (_) {
-                    return TaskInformationSheet(task: widget.task);
+                    return TaskInformationSheet(task: task);
                   });
             },
-            icon: Icon(
+            icon: const Icon(
               AppIcons.info,
               size: 24,
             ),
@@ -65,29 +77,23 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
-            SliverGap(12),
-            // SliverToBoxAdapter(
-            //   child: Padding(
-            //     padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 8),
-            //     child: Text(widget.task.title,style: Theme.of(context).textTheme.bodyLarge,),
-            //   ),
-            // ),
+            const SliverGap(12),
             SliverToBoxAdapter(
               child: Container(
-                margin: EdgeInsets.symmetric(horizontal: 16),
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                margin: const EdgeInsets.symmetric(horizontal: 16),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.surfaceContainer),
-                child: Text(widget.task.description),
+                child: Text(task.description),
               ),
             ),
-
-            SliverGap(16),
-            ChatListView(entryId: widget.task.id),
+            const SliverGap(16),
+            ChatListView(entryId: task.id),
           ],
         ),
       ),
-      bottomNavigationBar: WhatsAppChatBox(),
+      bottomNavigationBar: const WhatsAppChatBox(),
     );
   }
 }
