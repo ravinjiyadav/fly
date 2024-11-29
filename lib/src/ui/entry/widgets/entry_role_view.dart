@@ -1,6 +1,9 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:taskit/src/branding/app_colors.dart';
+import 'package:taskit/src/branding/spacings.dart';
 import 'package:taskit/src/data/constants/member_role.dart';
 import 'package:taskit/src/utils/recase.dart';
 
@@ -32,14 +35,14 @@ class _MemberRoleViewState extends State<MemberRoleView> {
   @override
   Widget build(BuildContext context) {
     final style = switch (role) {
-      MemberRole.assignee => Theme.of(context).textTheme.bodySmall?.copyWith(
+      MemberRole.assignee => Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: Theme.of(context).colorScheme.primary,
             fontWeight: FontWeight.w600,
           ),
-      MemberRole.viewer => Theme.of(context).textTheme.bodySmall?.copyWith(
+      MemberRole.viewer => Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: Theme.of(context).colorScheme.primary,
           ),
-      _ => Theme.of(context).textTheme.bodySmall?.copyWith(
+      _ => Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: AppColors.crimsonRed,
           )
     };
@@ -64,15 +67,18 @@ class _MemberRoleViewState extends State<MemberRoleView> {
           widget.onChanged.call(role);
         });
       },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        // decoration: BoxDecoration(
-        //   borderRadius: BorderRadius.circular(16),
-        //   color: bgColor,
-        // ),
-        child: Text(
-          role.name.titleCase,
-          style: style,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              role.name.titleCase,
+              style: style,
+            ),
+            Gap(context.xsI),
+            const Icon(LucideIcons.chevronsUpDown,size: 18,)
+          ],
         ),
       ),
     );

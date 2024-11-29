@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:taskit/src/data/models/task/notice.dart';
 import 'package:taskit/src/extensions/entry_extensions.dart';
 import 'package:taskit/src/widgets/expression_icon.dart';
+import 'package:taskit/src/widgets/time_ago_widget.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 class NoticeListTile extends StatelessWidget {
@@ -50,8 +51,8 @@ class NoticeListTile extends StatelessWidget {
                   decoration: const BoxDecoration(
                       color: Colors.blue, shape: BoxShape.circle),
                 ),
-              Text(
-                timeago.format(notice.createdDate),
+              TimeAgoWidget(
+                dateTime:notice.createdDate,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: !notice.haveUnreadEvent ? Colors.blue : null),
               ),

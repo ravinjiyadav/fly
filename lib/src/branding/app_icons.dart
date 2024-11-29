@@ -8,8 +8,9 @@ class AppIcons {
   static const IconData notice = LucideIcons.megaphone;
   static const IconData info = LucideIcons.badgeInfo;
   static const IconData check = LucideIcons.check;
-
+  static const IconData filterGroup = LucideIcons.slidersVertical;
   static const IconData add = LucideIcons.plus;
+
   static const IconData addLineItem = LucideIcons.packagePlus;
   static const IconData addSalesPerson = LucideIcons.userRoundPlus;
   static const IconData archive = LucideIcons.archive;

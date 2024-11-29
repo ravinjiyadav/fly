@@ -37,10 +37,9 @@ class ExpressionIcon extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: bgColor != null ? Border.all(color: bgColor!) : null,
               ),
-              child: FittedBox(
-                child: Text(
-                  emoji,
-                ),
+              alignment: Alignment.center,
+              child: Text(
+                emoji,style: TextStyle(fontSize: size * 0.7,height: 1),
               ),
             ),
             if (initial.isNotEmpty)
@@ -93,6 +92,49 @@ class ExpressionIcon extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+
+class EmojiPainter extends CustomPainter {
+  final String emoji;
+  final double size;
+
+  EmojiPainter(this.emoji, {this.size = 24.0});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final textPainter = TextPainter(
+      text: TextSpan(
+        text: emoji,
+        style: TextStyle(fontSize: this.size),
+      ),
+      textDirection: TextDirection.ltr,
+    );
+    textPainter.layout();
+    textPainter.paint(canvas, Offset.zero);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class EmojiIcon extends StatelessWidget {
+  final String emoji;
+  final double size;
+
+  const EmojiIcon({
+    Key? key,
+    required this.emoji,
+    this.size = 24.0,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: Size(size, size),
+      painter: EmojiPainter(emoji, size: size),
     );
   }
 }

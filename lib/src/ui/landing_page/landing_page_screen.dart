@@ -7,11 +7,10 @@ import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/router/route_paths.dart';
 import 'package:taskit/src/ui/landing_page/metric_bar.dart';
 import 'package:taskit/src/ui/landing_page/task_list_view.dart';
+import 'package:taskit/src/ui/landing_page/widget/filter_grouping_icon.dart';
 import 'package:taskit/src/utils/app_haptics.dart';
-import 'package:taskit/src/widgets/time_ago_widget.dart';
 
 import '../../branding/app_colors.dart';
-import 'metric_item_view.dart';
 
 class LandingPageScreen extends StatefulWidget {
   const LandingPageScreen({super.key});
@@ -65,9 +64,9 @@ class _LandingPageScreenState extends State<LandingPageScreen> {
         child: CustomScrollView(
           slivers: [
             SliverGap(16),
-            SliverToBoxAdapter(
+            const SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.only(left: 16, right: 8),
+                padding: EdgeInsets.only(left: 16, right: 8),
                 child: Row(
                   children: [
                     Expanded(
@@ -75,9 +74,7 @@ class _LandingPageScreenState extends State<LandingPageScreen> {
                       placeholder: 'Search By Task name, content, etc.',
                     )),
                     Gap(8),
-                    IconButton(
-                        onPressed: () {},
-                        icon: Icon(LucideIcons.slidersVertical))
+                    FilterGroupingIcon(),
                   ],
                 ),
               ),
