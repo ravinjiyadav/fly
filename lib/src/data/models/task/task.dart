@@ -23,7 +23,6 @@ class Task extends TEntry with EquatableMixin {
     super.haveUnreadEvent = false,
     super.status = EntryStatus.open,
     super.members = const [],
-    super.messages = const [],
   });
 
   @override
@@ -40,7 +39,6 @@ class Task extends TEntry with EquatableMixin {
         members,
         status,
         haveUnreadEvent,
-        messages,
       ];
 }
 

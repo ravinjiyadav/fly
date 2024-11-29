@@ -21,6 +21,5 @@ class Notice extends TEntry {
     super.haveUnreadEvent = false,
     super.status = EntryStatus.open,
     super.members,
-    super.messages,
   });
 }

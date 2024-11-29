@@ -1,1 +1,1 @@
-enum EntryStatus { draft, open, closed }
+enum EntryStatus { draft, open, overdue, closed }

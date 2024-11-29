@@ -3,10 +3,9 @@ import 'dart:convert';
 import 'package:app_manager/app_manager.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:taskit/src/data/models/app_settings/app_settings.dart';
 import 'package:taskit/src/data/models/member/member.dart';
-import 'package:taskit/src/data/models/task/notice.dart';
 import 'package:taskit/src/data/models/tag/tag.dart';
+import 'package:taskit/src/data/models/task/notice.dart';
 import 'package:taskit/src/data/models/task/task.dart';
 import 'package:taskit/src/data/source/local/box_name.dart';
 import 'package:taskit/src/logger/dc_logger.dart';
@@ -44,6 +43,7 @@ class HivePluginTask extends PluginTask {
     logD("No Encryption key Decoded = $key");
     // Hive.registerAdapter(JournalAdapter());
 
+    await BoxName.token.openBox();
     await BoxName.appSettings.openBox();
     await BoxName.task.openBox<Task>();
     await BoxName.notice.openBox<Notice>();

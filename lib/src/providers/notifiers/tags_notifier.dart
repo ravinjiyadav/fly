@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/data/models/tag/tag.dart';
+import 'package:taskit/src/extensions/kt_extensions.dart';
 import 'package:taskit/src/providers/box_providers.dart';
 
 final tagsProvider =
@@ -16,5 +17,13 @@ class TagsNotifier extends Notifier<List<Tag>> {
       ...box.all(),
       ...tags,
     ];
+  }
+
+  Tag? byId(int? tagId) {
+    if (tagId == null) {
+      return null;
+    }
+
+    return state.firstWhereOrNull((e) => e.id == tagId);
   }
 }

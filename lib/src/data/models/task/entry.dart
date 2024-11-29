@@ -1,6 +1,5 @@
 import '../../constants/emoticon.dart';
 import '../../constants/entry_status.dart';
-import '../interaction/chat_message.dart';
 import '../member/member.dart';
 
 abstract class TEntry {
@@ -13,7 +12,6 @@ abstract class TEntry {
   final List<Member> members;
   final EntryStatus status;
   final bool haveUnreadEvent;
-  final List<ChatMessage> messages;
 
   const TEntry({
     required this.id,
@@ -25,6 +23,5 @@ abstract class TEntry {
     this.status = EntryStatus.open,
     this.members = const [],
     this.haveUnreadEvent = false,
-    this.messages = const [],
   });
 }

@@ -8,7 +8,7 @@ enum BoxName {
   task,
   member,
   notice,
-  tag,
+  tag,token,
 }
 
 extension BoxNameX on BoxName {

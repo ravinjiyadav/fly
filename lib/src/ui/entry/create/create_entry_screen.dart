@@ -11,6 +11,9 @@ import 'package:taskit/src/data/constants/entry_status.dart';
 import 'package:taskit/src/data/models/tag/tag.dart';
 import 'package:taskit/src/data/models/task/entry.dart';
 import 'package:taskit/src/data/models/task/task_follow_up.dart';
+import 'package:taskit/src/data/requests/entry/create_notice_request.dart';
+import 'package:taskit/src/data/requests/entry/create_task_request.dart';
+import 'package:taskit/src/data/requests/entry/entry_member_request.dart';
 import 'package:taskit/src/extensions/date_extensions.dart';
 import 'package:taskit/src/localization/store/localization_extension.dart';
 import 'package:taskit/src/localization/store/string_key.dart';
@@ -22,6 +25,7 @@ import 'package:taskit/src/ui/entry/widgets/entry_role_view.dart';
 import 'package:taskit/src/ui/entry/widgets/follow_up/follow_up_condition_picker.dart';
 import 'package:taskit/src/ui/entry/widgets/member_picker_sheet.dart';
 import 'package:taskit/src/utils/id_generator.dart';
+import 'package:taskit/src/utils/validator/name_validator.dart';
 
 import '../../../branding/app_icons.dart';
 import '../../../branding/widgets/emoticon_picker.dart';
@@ -47,6 +51,7 @@ class CreateEntryScreen extends ConsumerStatefulWidget {
 
 class _CreateEntryScreenState
     extends BaseConsumerState<CreateEntryScreen, CreateEntryScreenVm> {
+  final _formKey = GlobalKey<FormState>();
   List<Member> members = [];
   DateTime dueDate = DateTime.now();
   bool isNotice = false;
@@ -162,7 +167,7 @@ class _CreateEntryScreenState
               const Gap(24),
               Expanded(
                 child: FilledButton(
-                  onPressed: () {},
+                  onPressed: _onCreateActionTap,
                   child: const Text('Create'),
                 ),
               ),
@@ -174,136 +179,99 @@ class _CreateEntryScreenState
           slivers: [
             SliverGap(context.topGap),
             SliverToBoxAdapter(
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      EmoticonPicker(
-                        value: emoticon,
-                        onPicked: (Emoticon selection) {
-                          setState(() {
-                            emoticon = selection;
-                          });
-                        },
-                      ),
-                      Expanded(
-                        child: TextFormField(
-                          controller: titleController,
-                          style:
-                              Theme.of(context).textTheme.titleLarge?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                          decoration: InputDecoration(
-                            hintText: 'Title',
-                            hintStyle: Theme.of(context)
-                                .textTheme
-                                .titleLarge
-                                ?.copyWith(
-                                  color: Theme.of(context).colorScheme.outline,
-                                ),
-                            border: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            focusedBorder: InputBorder.none,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: TextFormField(
-                          controller: descriptionController,
-                          style: Theme.of(context).textTheme.bodyLarge,
-                          keyboardType: TextInputType.text,
-                          minLines: 1,
-                          maxLines: 10,
-                          decoration: InputDecoration(
-                            hintText: 'Add Description',
-                            hintStyle: Theme.of(context)
-                                .textTheme
-                                .bodyLarge
-                                ?.copyWith(
-                                  color: Theme.of(context).colorScheme.outline,
-                                ),
-                            border: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            focusedBorder: InputBorder.none,
-                          ),
-                        ),
-                      ),
-                      ListTile(
-                        dense: true,
-                        leading: Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .surfaceContainerLow,
-                              shape: BoxShape.circle,
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      child: TextFormField(
+                        controller: titleController,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                              fontWeight: FontWeight.w600,
                             ),
-                            child: const Icon(
-                              LucideIcons.calendar,
-                              size: 20,
-                            )),
-                        title: Text(dueDate.displayFormat()),
-                        onTap: _showMyDialog,
-                      ),
-                      if (!isNotice) ...[
-                        FollowUpConditionPicker(
-                          followUp: taskFollowUp,
-                          onFollowUpChanged: (TaskFollowUp changed) {
-                            setState(() {
-                              taskFollowUp = changed;
-                            });
-                          },
-                        ),
-                        ListTile(
-                          dense: true,
-                          leading: Container(
-                              padding: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .surfaceContainerLow,
-                                shape: BoxShape.circle,
+                        decoration: InputDecoration(
+                          hintText: 'Title',
+                          hintStyle: Theme.of(context)
+                              .textTheme
+                              .titleLarge
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.outline,
                               ),
-                              child: const Icon(
-                                LucideIcons.tag,
-                                size: 20,
-                              )),
-                          title: const Text('Add Tag'),
-                          onTap: _showMembersDialog,
-                        ),
-                      ],
-                      if (isNotice) ...[
-                        ListTile(
-                          dense: true,
-                          leading: Container(
-                              padding: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .surfaceContainerLow,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(
-                                Icons.assignment_outlined,
-                                size: 20,
-                              )),
-                          title: const Text('Consent Needed'),
-                          trailing: FlySwitch(
-                            value: consentNeeded,
-                            onChanged: (bool changed) {
-                              _onConsentToggled();
+                          border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          prefixIcon: EmoticonPicker(
+                            value: emoticon,
+                            onPicked: (Emoticon selection) {
+                              setState(() {
+                                emoticon = selection;
+                              });
                             },
                           ),
-                          onTap: _onConsentToggled,
                         ),
-                        if (consentNeeded) ...[
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        validator: (String? value) {
+                          return NameValidator(
+                            minLength: 1,
+                            fieldName: 'Enter Title',
+                          ).validate(value);
+                        },
+                      ),
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: TextFormField(
+                            controller: descriptionController,
+                            style: Theme.of(context).textTheme.bodyLarge,
+                            keyboardType: TextInputType.text,
+                            minLines: 1,
+                            maxLines: 10,
+                            decoration: InputDecoration(
+                              hintText: 'Add Description',
+                              hintStyle: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge
+                                  ?.copyWith(
+                                    color:
+                                        Theme.of(context).colorScheme.outline,
+                                  ),
+                              border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                            ),
+                          ),
+                        ),
+                        ListTile(
+                          dense: true,
+                          leading: Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .surfaceContainerLow,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                LucideIcons.calendar,
+                                size: 20,
+                              )),
+                          title: Text(dueDate.displayFormat()),
+                          onTap: _showMyDialog,
+                        ),
+                        if (!isNotice) ...[
+                          FollowUpConditionPicker(
+                            followUp: taskFollowUp,
+                            onFollowUpChanged: (TaskFollowUp changed) {
+                              setState(() {
+                                taskFollowUp = changed;
+                              });
+                            },
+                          ),
                           ListTile(
                             dense: true,
                             leading: Container(
@@ -315,20 +283,16 @@ class _CreateEntryScreenState
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Icon(
-                                  LucideIcons.signature,
+                                  LucideIcons.tag,
                                   size: 20,
                                 )),
-                            title: const Text('Mandatory Acceptance'),
-                            trailing: FlySwitch(
-                              value: mandatoryAcceptance,
-                              onChanged: (bool changed) {
-                                _onAcceptanceToggled();
-                              },
-                            ),
-                            onTap: _onAcceptanceToggled,
+                            title: const Text('Add Tag'),
+                            onTap: _showMembersDialog,
                           ),
-                          AccordionListTile(
-                            margin: const EdgeInsets.symmetric(horizontal: 8),
+                        ],
+                        if (isNotice) ...[
+                          ListTile(
+                            dense: true,
                             leading: Container(
                                 padding: const EdgeInsets.all(8),
                                 decoration: BoxDecoration(
@@ -338,67 +302,115 @@ class _CreateEntryScreenState
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Icon(
-                                  LucideIcons.wholeWord,
+                                  Icons.assignment_outlined,
                                   size: 20,
                                 )),
-                            title: const Text('Action Texts'),
-                            child: Padding(
-                              padding: const EdgeInsets.only(top: 8.0),
-                              child: Row(
-                                children: [
-                                  const Gap(16),
-                                  Expanded(
-                                    child: TextField(
-                                      controller: positiveActionController,
-                                      decoration: const InputDecoration(
-                                        floatingLabelBehavior:
-                                            FloatingLabelBehavior.auto,
-                                        hintText: 'Accept',
-                                        labelText: 'Positive',
-                                      ),
-                                    ),
+                            title: const Text('Consent Needed'),
+                            trailing: FlySwitch(
+                              value: consentNeeded,
+                              onChanged: (bool changed) {
+                                _onConsentToggled();
+                              },
+                            ),
+                            onTap: _onConsentToggled,
+                          ),
+                          if (consentNeeded) ...[
+                            ListTile(
+                              dense: true,
+                              leading: Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .surfaceContainerLow,
+                                    shape: BoxShape.circle,
                                   ),
-                                  if (!mandatoryAcceptance) ...[
+                                  child: const Icon(
+                                    LucideIcons.signature,
+                                    size: 20,
+                                  )),
+                              title: const Text('Mandatory Acceptance'),
+                              trailing: FlySwitch(
+                                value: mandatoryAcceptance,
+                                onChanged: (bool changed) {
+                                  _onAcceptanceToggled();
+                                },
+                              ),
+                              onTap: _onAcceptanceToggled,
+                            ),
+                            AccordionListTile(
+                              margin: const EdgeInsets.symmetric(horizontal: 8),
+                              leading: Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .surfaceContainerLow,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    LucideIcons.wholeWord,
+                                    size: 20,
+                                  )),
+                              title: const Text('Action Texts'),
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 8.0),
+                                child: Row(
+                                  children: [
                                     const Gap(16),
                                     Expanded(
                                       child: TextField(
-                                        controller: negativeActionController,
+                                        controller: positiveActionController,
                                         decoration: const InputDecoration(
                                           floatingLabelBehavior:
                                               FloatingLabelBehavior.auto,
-                                          hintText: 'Decline',
-                                          labelText: 'Negative',
+                                          hintText: 'Accept',
+                                          labelText: 'Positive',
                                         ),
                                       ),
                                     ),
+                                    if (!mandatoryAcceptance) ...[
+                                      const Gap(16),
+                                      Expanded(
+                                        child: TextField(
+                                          controller: negativeActionController,
+                                          decoration: const InputDecoration(
+                                            floatingLabelBehavior:
+                                                FloatingLabelBehavior.auto,
+                                            hintText: 'Decline',
+                                            labelText: 'Negative',
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                    const Gap(16),
                                   ],
-                                  const Gap(16),
-                                ],
+                                ),
                               ),
                             ),
-                          ),
+                          ],
                         ],
+                        ListTile(
+                          dense: true,
+                          leading: Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .surfaceContainerLow,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                LucideIcons.userRoundPlus,
+                                size: 20,
+                              )),
+                          title: const Text('Add Members'),
+                          onTap: _showMembersDialog,
+                        ),
                       ],
-                      ListTile(
-                        dense: true,
-                        leading: Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .surfaceContainerLow,
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              LucideIcons.userRoundPlus,
-                              size: 20,
-                            )),
-                        title: const Text('Add Members'),
-                        onTap: _showMembersDialog,
-                      ),
-                    ],
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
             ),
             SliverList.builder(
@@ -565,102 +577,144 @@ class _CreateEntryScreenState
   }
 
   Future<bool> _createDraft() async {
-    int? oldId = widget.entry?.id;
-
     if (isNotice) {
-      final notice = Notice(
-        id: IdGenerator.id(),
-        title: titleController.text,
-        description: descriptionController.text,
-        createdDate: DateTime.now(),
-        dueDate: dueDate,
-        emoticon: emoticon ?? Emoticon.neutral,
-        consentRequired: consentNeeded,
-        mandatoryAcceptance: mandatoryAcceptance,
-        positiveActionText: positiveActionController.text,
-        negativeActionText: negativeActionController.text,
-        haveUnreadEvent: false,
-        status: EntryStatus.draft,
-        members: members,
-        messages: [],
-      );
-
-      ref.read(noticesProvider.notifier).addDraft(notice);
-
+      final currentNotice = _createNotice(notice: notice);
+      ref.read(noticesProvider.notifier).addDraft(currentNotice);
       return true;
     }
 
-    final task = Task(
-      id: oldId ?? IdGenerator.id(),
-      title: titleController.text,
-      description: descriptionController.text,
-      createdDate: DateTime.now(),
-      dueDate: dueDate,
-      tag: tag,
-      followUp: taskFollowUp,
-      followUpCount: 0,
-      emoticon: emoticon ?? Emoticon.neutral,
-      haveUnreadEvent: false,
-      status: EntryStatus.draft,
-      members: members,
-      messages: [],
-    );
+    final currentTask = _createTask(task: task);
 
-    logD(task);
-    ref.read(tasksProvider.notifier).addDraft(task);
+    logD(currentTask);
+    ref.read(tasksProvider.notifier).addDraft(currentTask);
 
     return true;
   }
 
   bool _haveChanges() {
     if (task != null) {
-      final updated = _createTask(task!);
+      final updated = _createTask(task: task!);
       logD('Task Have Changes ${task == updated}');
       return task != updated;
     }
 
     if (notice != null) {
-      final updated = _createNotice(notice!);
+      final updated = _createNotice(notice: notice!);
       return notice != updated;
     }
 
     return false;
   }
 
-  Notice _createNotice(Notice notice) {
+  Notice _createNotice({Notice? notice}) {
     return Notice(
-      id: notice.id,
+      id: notice?.id ?? IdGenerator.id(),
       title: titleController.text,
       description: descriptionController.text,
-      createdDate: notice.createdDate,
+      createdDate: notice?.createdDate ?? DateTime.now(),
       dueDate: dueDate,
       emoticon: emoticon ?? Emoticon.neutral,
       consentRequired: consentNeeded,
       mandatoryAcceptance: mandatoryAcceptance,
       positiveActionText: positiveActionController.text,
       negativeActionText: negativeActionController.text,
-      haveUnreadEvent: notice.haveUnreadEvent,
-      status: notice.status,
+      haveUnreadEvent: notice?.haveUnreadEvent ?? false,
+      status: notice?.status ?? EntryStatus.draft,
       members: members,
-      messages: notice.messages,
     );
   }
 
-  Task _createTask(Task task) {
+  Task _createTask({Task? task}) {
     return Task(
-      id: task.id,
+      id: task?.id ?? IdGenerator.id(),
       title: titleController.text,
       description: descriptionController.text,
-      createdDate: task.createdDate,
+      createdDate: task?.createdDate ?? DateTime.now(),
       dueDate: dueDate,
       tag: tag,
       followUp: taskFollowUp,
-      followUpCount: task.followUpCount,
+      followUpCount: task?.followUpCount ?? 0,
       emoticon: emoticon ?? Emoticon.neutral,
-      haveUnreadEvent: task.haveUnreadEvent,
-      status: task.status,
+      haveUnreadEvent: task?.haveUnreadEvent ?? false,
+      status: task?.status ?? EntryStatus.draft,
       members: members,
-      messages: task.messages,
     );
+  }
+
+  void _onCreateActionTap() {
+    if (_isValidForm()) {
+      final effectiveId =
+          widget.entry != null && widget.entry!.status != EntryStatus.draft
+              ? widget.entry!.id
+              : null;
+
+      if (isNotice) {
+        final request = CreateNoticeRequest(
+          id: effectiveId,
+          title: titleController.text,
+          description: descriptionController.text,
+          dueDate: dueDate,
+          consentRequired: consentNeeded,
+          mandatoryAcceptance: mandatoryAcceptance,
+          positiveActionText: positiveActionController.text,
+          negativeActionText: negativeActionController.text,
+          emoticon: (emoticon ?? Emoticon.neutral).name,
+          status: (task?.status ?? EntryStatus.open).name,
+          members: members
+              .map((e) => EntryMemberRequest(id: e.id, role: e.role.name))
+              .toList(),
+        );
+
+        viewModel.createNotice(
+          request: request,
+          onCreated: (String message) {
+            showMessage(message);
+            Navigator.of(context).pop();
+          },
+          onError: showErrorMessage,
+        );
+      } else {
+        final request = CreateTaskRequest(
+          id: effectiveId,
+          title: titleController.text,
+          description: descriptionController.text,
+          dueDate: dueDate,
+          tagId: tag?.id,
+          followUp: FollowUpConditionRequest(
+            frequencyType: taskFollowUp.frequencyType.name,
+            everyDuration: taskFollowUp.everyDuration,
+            weekDays: taskFollowUp.weekDays,
+            dates: taskFollowUp.dates,
+          ),
+          emoticon: (emoticon ?? Emoticon.neutral).name,
+          status: (task?.status ?? EntryStatus.open).name,
+          members: members
+              .map((e) => EntryMemberRequest(id: e.id, role: e.role.name))
+              .toList(),
+        );
+
+        viewModel.createTask(
+          request: request,
+          onCreated: (String message) {
+            showMessage(message);
+            Navigator.of(context).pop();
+          },
+          onError: showErrorMessage,
+        );
+      }
+    }
+  }
+
+  bool _isValidForm() {
+    if (!_formKey.currentState!.validate()) {
+      return false;
+    }
+
+    if (members.isEmpty) {
+      showErrorMessage('Select members');
+      return false;
+    }
+
+    return true;
   }
 }

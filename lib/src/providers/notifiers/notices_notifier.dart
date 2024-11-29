@@ -75,6 +75,18 @@ class NoticesNotifier extends Notifier<List<Notice>> {
 
   void addDraft(Notice notice) {
     // save to box
-    state = [notice, ...state];
+    addNotice(notice);
+  }
+
+  void addNotice(Notice notice) {
+    final list = state.toList();
+    final index = list.indexWhere((t) => t.id == notice.id);
+    if (index != -1) {
+      list.removeAt(index);
+      list.insert(index, notice);
+      state = list;
+    } else {
+      state = [notice, ...state];
+    }
   }
 }

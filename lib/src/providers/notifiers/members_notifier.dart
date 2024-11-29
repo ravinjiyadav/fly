@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/data/models/member/member.dart';
+import 'package:taskit/src/extensions/kt_extensions.dart';
 import 'package:taskit/src/providers/box_providers.dart';
 
 final membersProvider =
@@ -38,5 +39,9 @@ class MembersNotifier extends Notifier<List<Member>> {
       ...box.all(),
       ...members,
     ];
+  }
+
+  String memberName(int id) {
+    return state.firstWhereOrNull((e) => e.id == id)?.name ?? '';
   }
 }

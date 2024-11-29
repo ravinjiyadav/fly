@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/data/constants/emoticon.dart';
 import 'package:taskit/src/data/constants/entry_status.dart';
 import 'package:taskit/src/data/constants/member_role.dart';
-import 'package:taskit/src/data/models/interaction/chat_message.dart';
 import 'package:taskit/src/data/models/member/member.dart';
 import 'package:taskit/src/data/models/tag/tag.dart';
 import 'package:taskit/src/data/models/task/task.dart';
@@ -42,14 +41,14 @@ class TasksNotifier extends Notifier<List<Task>> {
         ],
         haveUnreadEvent: true,
         followUpCount: 2,
-        messages: [
-          ChatMessage(
-            id: 1,
-            text: "Ensure mobile responsiveness.",
-            author: Member(id: 2, name: "Bob", role: MemberRole.assignee),
-            createdAt: DateTime.now().subtract(Duration(days: 2)),
-          ),
-        ],
+        // messages: [
+        //   ChatMessage(
+        //     id: 1,
+        //     text: "Ensure mobile responsiveness.",
+        //     author: Member(id: 2, name: "Bob", role: MemberRole.assignee),
+        //     createdAt: DateTime.now().subtract(Duration(days: 2)),
+        //   ),
+        // ],
       ),
     ];
     return [...tasks, ...box.all()];
@@ -57,6 +56,10 @@ class TasksNotifier extends Notifier<List<Task>> {
 
   void addDraft(Task task) {
     // save to box
+    addTask(task);
+  }
+
+  void addTask(Task task) {
     final list = state.toList();
     final index = list.indexWhere((t) => t.id == task.id);
     if (index != -1) {

@@ -9,7 +9,7 @@ import 'package:taskit/src/extensions/entry_extensions.dart';
 import 'package:taskit/src/extensions/kt_extensions.dart';
 import 'package:taskit/src/extensions/string_extensions.dart';
 import 'package:taskit/src/widgets/expression_icon.dart';
-import 'package:timeago/timeago.dart' as timeago;
+import 'package:taskit/src/widgets/time_ago_widget.dart';
 
 class TaskListTile extends StatelessWidget {
   const TaskListTile({
@@ -61,8 +61,8 @@ class TaskListTile extends StatelessWidget {
                   decoration: const BoxDecoration(
                       color: Colors.blue, shape: BoxShape.circle),
                 ),
-              Text(
-                timeago.format(task.createdDate),
+              TimeAgoWidget(
+                dateTime: task.createdDate,
                 style: Theme.of(context)
                     .textTheme
                     .labelSmall
