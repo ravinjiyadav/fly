@@ -577,6 +577,10 @@ class _CreateEntryScreenState
   }
 
   Future<bool> _createDraft() async {
+    if (titleController.text.isEmpty) {
+      return true;
+    }
+
     if (isNotice) {
       final currentNotice = _createNotice(notice: notice);
       ref.read(noticesProvider.notifier).addDraft(currentNotice);
