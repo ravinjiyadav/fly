@@ -35,10 +35,10 @@ class _LandingPageScreenState extends State<LandingPageScreen> {
               ),
               radius: 16,
             ),
-            Gap(8),
-            Text('Zoyo'),
-            Gap(2),
-            Icon(
+            const Gap(8),
+            const Text('Zoyo'),
+            const Gap(2),
+            const Icon(
               AppIcons.downChevron,
               size: 20,
             ),
@@ -47,7 +47,7 @@ class _LandingPageScreenState extends State<LandingPageScreen> {
         actions: [
           IconButton(
               onPressed: () {},
-              icon: Icon(
+              icon: const Icon(
                 LucideIcons.sparkles,
                 color: Colors.teal,
               ))
@@ -63,7 +63,7 @@ class _LandingPageScreenState extends State<LandingPageScreen> {
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
-            SliverGap(16),
+            const SliverGap(16),
             const SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.only(left: 16, right: 8),
@@ -81,8 +81,11 @@ class _LandingPageScreenState extends State<LandingPageScreen> {
             ),
             SliverToBoxAdapter(
               child: ListTile(
-                leading: SizedBox(
-                    width: 40, height: 48, child: Icon(LucideIcons.megaphone)),
+                leading: const SizedBox(
+                  width: 40,
+                  height: 48,
+                  child: Icon(AppIcons.notice),
+                ),
                 horizontalTitleGap: 8,
                 title: Text(
                   'Notices',
@@ -102,13 +105,13 @@ class _LandingPageScreenState extends State<LandingPageScreen> {
                 },
               ),
             ),
-            SliverToBoxAdapter(
+            const SliverToBoxAdapter(
               child: Divider(
                 indent: 64,
                 height: 8,
               ),
             ),
-            TaskListView(),
+            const TaskListView(),
           ],
         ),
       ),

@@ -11,7 +11,13 @@ class TagsNotifier extends Notifier<List<Tag>> {
   List<Tag> build() {
     final box = ref.read(tagBoxProvider);
 
-    final tags = [];
+    final tags = [
+      Tag(id: 1, label: "UI/UX"),
+      Tag(id: 2, label: "Backend"),
+      Tag(id: 3, label: "Frontend"),
+      Tag(id: 4, label: "Testing"),
+      Tag(id: 5, label: "Research"),
+    ];
 
     return [
       ...box.all(),

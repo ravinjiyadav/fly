@@ -6,6 +6,8 @@ import 'package:taskit/src/data/models/member/member.dart';
 import 'package:taskit/src/data/models/tag/tag.dart';
 import 'package:taskit/src/data/models/task/task.dart';
 import 'package:taskit/src/providers/box_providers.dart';
+import 'package:taskit/src/providers/notifiers/members_notifier.dart';
+import 'package:taskit/src/providers/notifiers/tags_notifier.dart';
 
 final tasksProvider =
     NotifierProvider<TasksNotifier, List<Task>>(TasksNotifier.new);
@@ -25,6 +27,7 @@ class TasksNotifier extends Notifier<List<Task>> {
   @override
   List<Task> build() {
     final box = ref.read(taskBoxProvider);
+
     List<Task> tasks = [
       Task(
         id: 1,
@@ -41,15 +44,8 @@ class TasksNotifier extends Notifier<List<Task>> {
         ],
         haveUnreadEvent: true,
         followUpCount: 2,
-        // messages: [
-        //   ChatMessage(
-        //     id: 1,
-        //     text: "Ensure mobile responsiveness.",
-        //     author: Member(id: 2, name: "Bob", role: MemberRole.assignee),
-        //     createdAt: DateTime.now().subtract(Duration(days: 2)),
-        //   ),
-        // ],
       ),
+      ...generateTasks(),
     ];
     return [...tasks, ...box.all()];
   }
@@ -69,5 +65,145 @@ class TasksNotifier extends Notifier<List<Task>> {
     } else {
       state = [task, ...state];
     }
+  }
+
+// Generate 30 tasks with varying data
+  List<Task> generateTasks() {
+    return List.generate(30, (index) {
+      final taskTitle = "Task #${index + 1}: ${_getRandomTaskTitle()}";
+      final taskDescription = _getRandomTaskDescription();
+      final taskTag = _getRandomTag();
+      final taskStatus = _getRandomStatus();
+      final followUpCount = (index % 5) + 1;
+      final emoticon = _getRandomEmoticon();
+
+      return Task(
+        id: index + 1,
+        title: taskTitle,
+        createdDate: DateTime.now().subtract(Duration(days: index * 2)),
+        dueDate: DateTime.now().add(Duration(days: (index % 10) + 1)),
+        description: taskDescription,
+        followUpCount: followUpCount,
+        tag: taskTag,
+        status: taskStatus,
+        members: _getRandomMembers(),
+        emoticon: emoticon,
+        haveUnreadEvent: index % 4 == 0,
+      );
+    });
+  }
+
+// Helper functions for generating random data
+  String _getRandomTaskTitle() {
+    List<String> titles = [
+      "Design the homepage",
+      "Implement authentication",
+      "Write unit tests for models",
+      "Set up project architecture",
+      "Research best practices for Flutter",
+      "Fix layout issues on mobile",
+      "Develop RESTful APIs",
+      "Prepare presentation slides",
+      "Conduct user testing",
+      "Prepare project proposal",
+      "Build user dashboard UI",
+      "Integrate payment gateway",
+      "Optimize database queries",
+      "Refactor old codebase",
+      "Create user onboarding flow",
+      "Write API documentation",
+      "Update dependencies in project",
+      "Test for cross-platform compatibility",
+      "Add dark mode support",
+      "Improve app performance",
+      "Create new landing page",
+      "Develop mobile app settings page",
+      "Set up CI/CD pipeline",
+      "Design custom icons for the app",
+      "Test and debug push notifications",
+      "Create onboarding tutorial for users",
+      "Implement multi-language support",
+      "Design search functionality",
+      "Integrate social media sharing",
+      "Build notification system",
+      "Create admin panel interface",
+    ];
+
+    return titles[(DateTime.now().millisecondsSinceEpoch + 1) % titles.length];
+  }
+
+  String _getRandomTaskDescription() {
+    List<String> descriptions = [
+      "Ensure that the design is mobile responsive.",
+      "Integrate OAuth for secure login.",
+      "Write tests for user models and API services.",
+      "Set up MVC architecture and folder structure.",
+      "Research Flutter performance optimizations.",
+      "Fix alignment issues with widgets.",
+      "Build endpoints for user registration and login.",
+      "Create slides for stakeholder meeting.",
+      "Organize feedback session with users.",
+      "Outline project goals and deliverables.",
+      "Design homepage UI for a better user experience.",
+      "Implement secure authentication with JWT tokens.",
+      "Create a dashboard for users to manage their data.",
+      "Set up code quality checks and enforce best practices.",
+      "Refactor old components to improve maintainability.",
+      "Design user-friendly onboarding process.",
+      "Write detailed documentation for the API.",
+      "Update project dependencies to latest versions.",
+      "Write tests for cross-platform compatibility.",
+      "Develop a dark mode theme for the app.",
+      "Improve loading speed and responsiveness of the app.",
+      "Redesign landing page to improve conversions.",
+      "Develop settings page for mobile app preferences.",
+      "Set up automated CI/CD pipeline for deployment.",
+      "Design custom icons that match the branding style.",
+      "Test push notifications on multiple devices.",
+      "Create an onboarding tutorial for new users.",
+      "Integrate multiple languages in the app interface.",
+      "Add search functionality for users to easily find content.",
+      "Implement social media sharing features within the app.",
+      "Build a notification system for alerts and updates.",
+      "Create an admin panel to manage user activities and data.",
+    ];
+
+    return descriptions[
+        (DateTime.now().millisecondsSinceEpoch + 2) % descriptions.length];
+  }
+
+  Tag _getRandomTag() {
+    final tags = ref.read(tagsProvider);
+    return tags[(DateTime.now().millisecondsSinceEpoch + 3) % tags.length];
+  }
+
+  EntryStatus _getRandomStatus() {
+    final statuses = EntryStatus.values..remove(EntryStatus.draft);
+    return statuses[
+        (DateTime.now().millisecondsSinceEpoch + 4) % statuses.length];
+  }
+
+  Emoticon _getRandomEmoticon() {
+    const emoticons = Emoticon.values;
+    return emoticons[
+        (DateTime.now().millisecondsSinceEpoch + 5) % emoticons.length];
+  }
+
+  List<Member> _getRandomMembers() {
+    final members = ref.read(membersProvider);
+    List<Member> taskMembers = [];
+    final assignee =
+        members[(DateTime.now().millisecondsSinceEpoch + 5) % members.length];
+
+    taskMembers.add(assignee.copyWith(role: MemberRole.assignee));
+
+    final crowd = members.toList()..remove(assignee);
+    final count = (DateTime.now().millisecondsSinceEpoch + 6) % crowd.length;
+
+    for (int i = 0; i < count; i++) {
+      taskMembers.add(crowd[i]);
+    }
+
+    return taskMembers.toSet().toList();
   }
 }
