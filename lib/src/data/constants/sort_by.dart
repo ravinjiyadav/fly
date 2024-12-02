@@ -1,0 +1,1 @@
+enum SortBy { taskAge, dueDate }

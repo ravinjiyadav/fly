@@ -44,7 +44,12 @@ class _NoticeDetailScreenState extends State<NoticeDetailScreen> {
               showCupertinoModalBottomSheet(
                 context: context,
                 builder: (_) {
-                  return NoticeInformationSheet(notice: notice);
+                  return NoticeInformationSheet(
+                    notice: notice,
+                    onDeleteTap: () {
+
+                    },
+                  );
                 },
               );
             },
@@ -180,15 +185,6 @@ class _NoticeDetailScreenState extends State<NoticeDetailScreen> {
               ),
             )
           : null,
-    );
-  }
-
-  void _showInfoSheet() {
-    showCupertinoModalBottomSheet(
-      context: context,
-      builder: (_) {
-        return NoticeInformationSheet(notice: notice);
-      },
     );
   }
 }

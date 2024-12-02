@@ -62,10 +62,14 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
           IconButton(
             onPressed: () {
               showCupertinoModalBottomSheet(
-                  context: context,
-                  builder: (_) {
-                    return TaskInformationSheet(task: task);
-                  });
+                context: context,
+                builder: (_) {
+                  return TaskInformationSheet(
+                    task: task,
+                    onDeleteTap: () {},
+                  );
+                },
+              );
             },
             icon: const Icon(
               AppIcons.info,

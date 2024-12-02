@@ -3,20 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/data/constants/entry_group.dart';
 import 'package:taskit/src/data/constants/member_role.dart';
 import 'package:taskit/src/data/models/member/member.dart';
+import 'package:taskit/src/providers/notifiers/view_options_notifier.dart';
 
 import '../data/models/task/task.dart';
 import 'notifiers/tasks_notifier.dart';
 
-final groupingProvider = StateProvider<EntryGroup>((ref) {
-  return EntryGroup.none;
-});
-
 final groupedTasksProvider =
     StateProvider.autoDispose<Map<dynamic, List<Task>>>((ref) {
   final tasks = ref.watch(tasksProvider);
-  final groupBySelector = ref.watch(groupingProvider);
+  final viewOptions = ref.watch(viewOptionsProvider);
 
-  return switch (groupBySelector) {
+
+  return switch (viewOptions.groupBy) {
     EntryGroup.emoticons => groupBy(tasks, (Task task) => task.emoticon),
     EntryGroup.tag => groupBy(tasks, (Task task) => task.tag),
     EntryGroup.assignee => _groupByAssignee(tasks),

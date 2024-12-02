@@ -14,6 +14,7 @@ class AppIcons {
   static const IconData emoticon = LucideIcons.smile;
   static const IconData assignee = LucideIcons.user;
   static const IconData none = LucideIcons.ban;
+  static const IconData delete = LucideIcons.trash;
 
   static const IconData addLineItem = LucideIcons.packagePlus;
   static const IconData addSalesPerson = LucideIcons.userRoundPlus;
@@ -38,7 +39,6 @@ class AppIcons {
   static const IconData calendarRange = LucideIcons.calendarRange;
   static const IconData calendarDays = LucideIcons.calendarDays;
   static const IconData copy = LucideIcons.copy;
-  static const IconData delete = LucideIcons.trash;
   static const IconData destinationOfSupply = LucideIcons.mapPinHouse;
   static const IconData download = LucideIcons.download;
   static const IconData downChevron = LucideIcons.chevronDown;

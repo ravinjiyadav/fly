@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/branding/spacings.dart';
 import 'package:taskit/src/branding/widgets/sheet_appbar.dart';
 import 'package:taskit/src/data/models/task/notice.dart';
@@ -11,9 +13,11 @@ class NoticeInformationSheet extends StatelessWidget {
   const NoticeInformationSheet({
     super.key,
     required this.notice,
+    required this.onDeleteTap,
   });
 
   final Notice notice;
+  final VoidCallback onDeleteTap;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +45,24 @@ class NoticeInformationSheet extends StatelessWidget {
               dense: true,
               title: Text(member.name),
               trailing: Text(member.role.name.titleCase),
-            )
+            ),
+          const Divider(),
+          ListTile(
+            leading: Icon(
+              AppIcons.delete,
+              color: Theme.of(context).colorScheme.error,
+            ),
+            title: Text(
+              'Delete',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+            ),
+            onTap: () {
+              onDeleteTap.call();
+              context.pop();
+            },
+          )
         ],
       ),
     );

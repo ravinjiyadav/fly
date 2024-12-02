@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/branding/widgets/sheet_appbar.dart';
 import 'package:taskit/src/data/models/task/task.dart';
 import 'package:taskit/src/extensions/date_extensions.dart';
 import 'package:taskit/src/utils/recase.dart';
 
 class TaskInformationSheet extends StatelessWidget {
-  const TaskInformationSheet({super.key, required this.task});
+  const TaskInformationSheet({
+    super.key,
+    required this.task,
+    required this.onDeleteTap,
+  });
 
   final Task task;
+  final VoidCallback onDeleteTap;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +85,24 @@ class TaskInformationSheet extends StatelessWidget {
               dense: true,
               title: Text(member.name),
               trailing: Text(member.role.name.titleCase),
-            )
+            ),
+          const Divider(),
+          ListTile(
+            leading: Icon(
+              AppIcons.delete,
+              color: Theme.of(context).colorScheme.error,
+            ),
+            title: Text(
+              'Delete',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+            ),
+            onTap: () {
+              context.pop();
+              onDeleteTap.call();
+            },
+          )
         ],
       ),
     );

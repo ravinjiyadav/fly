@@ -34,13 +34,13 @@ class TasksNotifier extends Notifier<List<Task>> {
         title: "Design Home Page",
         description: "Create a responsive design for the home page.",
         emoticon: Emoticon.happy,
-        createdDate: DateTime.now().subtract(Duration(days: 3)),
-        dueDate: DateTime.now().add(Duration(days: 7)),
-        tag: Tag(id: 1, label: "Design"),
+        createdDate: DateTime.now().subtract(const Duration(days: 3)),
+        dueDate: DateTime.now().add(const Duration(days: 7)),
+        tag: const Tag(id: 1, label: "Design"),
         status: EntryStatus.open,
         members: [
-          Member(id: 1, name: "Alice", role: MemberRole.owner),
-          Member(id: 2, name: "Bob", role: MemberRole.assignee),
+          const Member(id: 1, name: "Alice", role: MemberRole.owner),
+          const Member(id: 2, name: "Bob", role: MemberRole.assignee),
         ],
         haveUnreadEvent: true,
         followUpCount: 2,
@@ -178,7 +178,7 @@ class TasksNotifier extends Notifier<List<Task>> {
   }
 
   EntryStatus _getRandomStatus() {
-    final statuses = EntryStatus.values..remove(EntryStatus.draft);
+    final statuses = EntryStatus.values.toList()..remove(EntryStatus.draft);
     return statuses[
         (DateTime.now().millisecondsSinceEpoch + 4) % statuses.length];
   }

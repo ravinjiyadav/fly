@@ -6,10 +6,11 @@ import 'package:taskit/src/ui/entry/create/create_entry_screen.dart';
 import 'package:taskit/src/ui/entry/notice/detail/notice_detail_screen.dart';
 import 'package:taskit/src/ui/entry/notice/list/notice_list_screen.dart';
 import 'package:taskit/src/ui/entry/task/task_detail_screen.dart';
+import 'package:taskit/src/ui/entry/task/task_history_screen.dart';
 import 'package:taskit/src/ui/landing_page/landing_page_screen.dart';
 
-import '../data/models/task/notice.dart';
 import '../data/models/task/entry.dart';
+import '../data/models/task/notice.dart';
 import '../ui/onboarding/splash/splash_screen_view.dart';
 import 'page_routes/material_with_modal_page_route_page.dart';
 import 'route_paths.dart';
@@ -72,6 +73,16 @@ class RouterNotifier extends Notifier<GoRouter> {
             return MaterialWithModalsPageRoutePage(
               name: RoutePath.taskDetail,
               child: TaskDetailScreen(task: state.extra as Task),
+            );
+          },
+        ),
+        GoRoute(
+          path: RoutePath.taskHistory,
+          name: RoutePath.taskHistory,
+          pageBuilder: (context, state) {
+            return const MaterialWithModalsPageRoutePage(
+              name: RoutePath.taskHistory,
+              child: TaskHistoryScreen(),
             );
           },
         ),
