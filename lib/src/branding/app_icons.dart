@@ -10,6 +10,10 @@ class AppIcons {
   static const IconData check = LucideIcons.check;
   static const IconData filterGroup = LucideIcons.slidersVertical;
   static const IconData add = LucideIcons.plus;
+  static const IconData tag = LucideIcons.tag;
+  static const IconData emoticon = LucideIcons.smile;
+  static const IconData assignee = LucideIcons.user;
+  static const IconData none = LucideIcons.ban;
 
   static const IconData addLineItem = LucideIcons.packagePlus;
   static const IconData addSalesPerson = LucideIcons.userRoundPlus;

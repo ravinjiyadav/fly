@@ -1,18 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/branding/app_icons.dart';
+import 'package:taskit/src/data/constants/entry_group.dart';
+import 'package:taskit/src/extensions/entry_extensions.dart';
+import 'package:taskit/src/providers/entry_providers.dart';
+import 'package:taskit/src/utils/recase.dart';
 
-class FilterGroupingIcon extends StatelessWidget {
+class FilterGroupingIcon extends ConsumerWidget {
   const FilterGroupingIcon({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selectedColor = Theme.of(context).colorScheme.secondary;
+    final selectedEntryGroup = ref.watch(groupingProvider);
 
     return MenuAnchor(
-      alignmentOffset: const Offset(-72,1),
+      alignmentOffset: const Offset(-98, 1),
       builder: (context, controller, child) {
         return Badge(
           alignment: const Alignment(0.7, -0.7),
-          isLabelVisible: true,
+          isLabelVisible: selectedEntryGroup != EntryGroup.none,
           child: IconButton(
             onPressed: () {
               if (controller.isOpen) {
@@ -27,38 +34,32 @@ class FilterGroupingIcon extends StatelessWidget {
       },
       menuChildren: [
         Container(
-          margin: EdgeInsets.only(right:36),
+          margin: const EdgeInsets.only(right: 36),
           padding: const EdgeInsets.all(8.0),
-          child: Text('Grouping',style: Theme.of(context).textTheme.bodySmall,),
+          child: Text(
+            'Grouping',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         ),
-        Divider(),
-        MenuItemButton(
-          onPressed: () => print("Option 1 selected"),
-          child: const Text("Option 1"),
-        ),
-        MenuItemButton(
-          onPressed: () => print("Option 2 selected"),
-          child: const Text("Option 2"),
-        ),
-        // Divider as a Menu Item
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 8.0),
-          child: Divider(),
-        ),
-        MenuItemButton(
-          onPressed: () => print("Option 3 selected"),
-          child: const Text("Option 3"),
-        ),
-        MenuItemButton(
-          onPressed: () => print("Option 4 selected"),
-          child: const Text("Option 4"),
-        ),
+        const Divider(),
+        for (final option in EntryGroup.values)
+          MenuItemButton(
+            onPressed: () {
+              ref.read(groupingProvider.notifier).state = option;
+            },
+            leadingIcon: Icon(
+              option.toIconData(),
+              size: 20,
+              color: option == selectedEntryGroup ? selectedColor : null,
+            ),
+            child: Text(
+              option.name.titleCase,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: option == selectedEntryGroup ? selectedColor : null,
+                  ),
+            ),
+          ),
       ],
     );
-
-
   }
-
-
 }
-
