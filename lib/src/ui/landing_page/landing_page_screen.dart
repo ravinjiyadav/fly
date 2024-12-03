@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/router/route_paths.dart';
 import 'package:taskit/src/ui/landing_page/metric_bar.dart';
 import 'package:taskit/src/ui/landing_page/task_list_view.dart';
 import 'package:taskit/src/ui/landing_page/widget/filter_grouping_icon.dart';
+import 'package:taskit/src/ui/settings/profile_screen.dart';
 import 'package:taskit/src/utils/app_haptics.dart';
 
 import '../../branding/app_colors.dart';
@@ -25,24 +27,27 @@ class _LandingPageScreenState extends State<LandingPageScreen> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CircleAvatar(
-              child: Text(
-                'AB',
-                style: Theme.of(context).textTheme.labelSmall,
+        title: InkWell(
+          onTap: _openProfileScreen,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircleAvatar(
+                child: Text(
+                  'AB',
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
+                radius: 16,
               ),
-              radius: 16,
-            ),
-            const Gap(8),
-            const Text('Zoyo'),
-            const Gap(2),
-            const Icon(
-              AppIcons.downChevron,
-              size: 20,
-            ),
-          ],
+              const Gap(8),
+              const Text('Zoyo'),
+              const Gap(2),
+              const Icon(
+                AppIcons.downChevron,
+                size: 20,
+              ),
+            ],
+          ),
         ),
         actions: [
           IconButton(
@@ -115,6 +120,15 @@ class _LandingPageScreenState extends State<LandingPageScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  void _openProfileScreen() {
+    showCupertinoModalBottomSheet(
+      context: context,
+      builder: (BuildContext context) {
+        return const ProfileScreen();
+      },
     );
   }
 }

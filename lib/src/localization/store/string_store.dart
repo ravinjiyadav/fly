@@ -54,6 +54,10 @@ class StringStore {
       'action_ok': 'OK',
       'action_cancel': 'Cancel',
       'action_delete': 'Delete',
+      'title_language': 'Language',
+      'title_theme': 'Brightness',
+      'title_tags': 'Tags',
+      'title_members': 'Members',
     },
     "gu": {
       "title_app_setting": "એપ્લિકેશન સેટિંગ્સ",

@@ -17,6 +17,10 @@ class AppIcons {
   static const IconData delete = LucideIcons.trash;
   static const IconData askQuestion = LucideIcons.messageCircleQuestion;
   static const IconData closeTask = LucideIcons.fileCheck2;
+  static const IconData logout = LucideIcons.logOut;
+  static const IconData brightness = LucideIcons.sunMoon;
+  static const IconData members = LucideIcons.users;
+  static const IconData createOrg = LucideIcons.packagePlus;
 
   static const IconData addLineItem = LucideIcons.packagePlus;
   static const IconData addSalesPerson = LucideIcons.userRoundPlus;

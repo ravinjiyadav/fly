@@ -12,6 +12,7 @@ class AppListTile extends StatelessWidget {
     this.tileColor,
     this.shape,
     this.dense = true,
+    this.horizontalTitleGap,
   });
 
   final Widget? leading;
@@ -23,6 +24,7 @@ class AppListTile extends StatelessWidget {
   final EdgeInsets? contentPadding;
   final Color? tileColor;
   final ShapeBorder? shape;
+  final double? horizontalTitleGap;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +32,7 @@ class AppListTile extends StatelessWidget {
       dense: dense,
       shape: shape,
       tileColor: tileColor,
-      horizontalTitleGap: 8,
+      horizontalTitleGap: horizontalTitleGap ?? 8,
       visualDensity: const VisualDensity(horizontal: 0, vertical: -2),
       contentPadding:
           contentPadding ?? const EdgeInsets.only(left: 8, right: 8),
