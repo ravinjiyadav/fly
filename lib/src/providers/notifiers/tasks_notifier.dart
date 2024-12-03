@@ -151,7 +151,7 @@ class TasksNotifier extends Notifier<List<Task>> {
       "Create admin panel interface",
     ];
 
-    return titles[(DateTime.now().millisecondsSinceEpoch + 1) % titles.length];
+    return titles[Random().nextInt(titles.length)];
   }
 
   String _getRandomTaskDescription() {
@@ -190,8 +190,7 @@ class TasksNotifier extends Notifier<List<Task>> {
       "Create an admin panel to manage user activities and data.",
     ];
 
-    return descriptions[
-        (DateTime.now().millisecondsSinceEpoch + 2) % descriptions.length];
+    return descriptions[Random().nextInt(descriptions.length)];
   }
 
   Tag _getRandomTag() {
