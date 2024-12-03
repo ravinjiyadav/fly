@@ -1,7 +1,9 @@
 import 'package:equatable/equatable.dart';
+import 'package:taskit/src/data/constants/emoticon.dart';
 import 'package:taskit/src/data/models/task/entry.dart';
 
 import '../../constants/entry_status.dart';
+import '../member/member.dart';
 import '../tag/tag.dart';
 import 'task_follow_up.dart';
 
@@ -19,11 +21,42 @@ class Task extends TEntry with EquatableMixin {
     super.description = '',
     required super.createdDate,
     required super.dueDate,
+    super.closedOn,
     super.emoticon,
     super.haveUnreadEvent = false,
     super.status = EntryStatus.open,
     super.members = const [],
   });
+
+  Task copyWith({
+    TaskFollowUp? followUp,
+    Tag? tag,
+    int? followUpCount,
+    int? id,
+    String? title,
+    String? description,
+    Emoticon? emoticon,
+    DateTime? createdDate,
+    DateTime? dueDate,
+    List<Member>? members,
+    EntryStatus? status,
+    bool? haveUnreadEvent,
+  }) {
+    return Task(
+      followUp: followUp ?? this.followUp,
+      tag: tag ?? this.tag,
+      followUpCount: followUpCount ?? this.followUpCount,
+      id: id ?? this.id,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      emoticon: emoticon ?? this.emoticon,
+      createdDate: createdDate ?? this.createdDate,
+      dueDate: dueDate ?? this.dueDate,
+      members: members ?? this.members,
+      status: status ?? this.status,
+      haveUnreadEvent: haveUnreadEvent ?? this.haveUnreadEvent,
+    );
+  }
 
   @override
   List<Object?> get props => [

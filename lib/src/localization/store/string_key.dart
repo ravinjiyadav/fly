@@ -5,6 +5,8 @@ class StringKey {
   static const String firstName = "first_name";
   static const String lastName = "last_name";
   static const String email = "email";
+  static const String askQuestion = "ask_question";
+  static const String close = "close";
   static const String phoneNumber = "phone_number";
   static const String appSettings = "app_settings";
   static const String appLanguage = "app_language";

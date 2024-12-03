@@ -1,5 +1,3 @@
-
-
 import 'package:taskit/src/logger/dc_logger.dart';
 
 import 'localization_extension.dart';
@@ -22,6 +20,8 @@ class StringStore {
       "phone_number": "Phone Number",
       "app_settings": "App Settings",
       "app_language": "App Language",
+      'ask_question': 'Ask Question',
+      'close': 'Close',
       "currency": "Currency",
       "push_notification": "Push Notification",
       "dark_mode": "Dark mode",
@@ -51,6 +51,9 @@ class StringStore {
       "msg_success_account_created":
           "Your account has been created successfully.",
       "add": "Add",
+      'action_ok': 'OK',
+      'action_cancel': 'Cancel',
+      'action_delete': 'Delete',
     },
     "gu": {
       "title_app_setting": "એપ્લિકેશન સેટિંગ્સ",

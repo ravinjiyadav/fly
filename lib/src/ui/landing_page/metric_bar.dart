@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:taskit/src/providers/entry_providers.dart';
+import 'package:taskit/src/providers/notifiers/view_options_notifier.dart';
 import 'package:taskit/src/router/route_paths.dart';
 
 import 'metric_item_view.dart';
@@ -10,18 +12,25 @@ class MetricBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final metrics = ref.watch(tasksMetricProvider);
+
     return BottomAppBar(
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           MetricItem(
-            value: '3',
+            value: '${metrics.openTask}',
             label: 'Open Tasks',
-            onTap: () {},
+            onTap: () {
+              ref.read(viewOptionsProvider.notifier).onOpenTaskTap();
+            },
           ),
-          const MetricItem(value: '8 Days', label: 'Avg Age'),
           MetricItem(
-            value: '25%',
+            value: '${metrics.taskAvgAge} Days',
+            label: 'Avg Age',
+          ),
+          MetricItem(
+            value: '${metrics.poorlyClosedTask}%',
             label: 'Poorly Closed',
             onTap: () {
               context.pushNamed(RoutePath.taskHistory);

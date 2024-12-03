@@ -4,6 +4,7 @@ class AppColors {
   const AppColors._();
 
   static Color closeGrey = const Color(0xFF808080);
+  static Color positiveGreen = const Color(0xFFDFF6DD);
   static Color green = const Color(0xff136f63);
   static const successColor = Color(0xFFFFFFFF);
   static const crimsonRed = Color(0xffb00300);

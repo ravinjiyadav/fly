@@ -9,6 +9,7 @@ abstract class TEntry {
   final Emoticon emoticon;
   final DateTime createdDate;
   final DateTime dueDate;
+  final DateTime? closedOn;
   final List<Member> members;
   final EntryStatus status;
   final bool haveUnreadEvent;
@@ -20,6 +21,7 @@ abstract class TEntry {
     this.emoticon = Emoticon.neutral,
     required this.createdDate,
     required this.dueDate,
+    this.closedOn,
     this.status = EntryStatus.open,
     this.members = const [],
     this.haveUnreadEvent = false,

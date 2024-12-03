@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/data/constants/emoticon.dart';
 import 'package:taskit/src/data/constants/entry_status.dart';
@@ -69,19 +71,35 @@ class TasksNotifier extends Notifier<List<Task>> {
 
 // Generate 30 tasks with varying data
   List<Task> generateTasks() {
-    return List.generate(30, (index) {
+    final list = List.generate(30, (index) {
       final taskTitle = "Task #${index + 1}: ${_getRandomTaskTitle()}";
       final taskDescription = _getRandomTaskDescription();
       final taskTag = _getRandomTag();
       final taskStatus = _getRandomStatus();
       final followUpCount = (index % 5) + 1;
       final emoticon = _getRandomEmoticon();
+      final createdDate = DateTime.now().subtract(Duration(days: index * 2));
+      final dueDate = createdDate.add(
+          Duration(days: Random().nextInt(10) + 5)); // 5–14 days after creation
+
+      DateTime? closedOn = taskStatus == EntryStatus.closed
+          ? createdDate.add(Duration(
+              days: Random().nextInt(15) + 1)) // 1–15 days after creation
+          : null;
+
+      // Adjust closedOn to allow it to be before or after dueDate
+      if (closedOn != null && Random().nextBool()) {
+        // Randomly decide if closedOn is before dueDate
+        closedOn = dueDate.subtract(
+            Duration(days: Random().nextInt(5) + 1)); // 1–5 days before dueDate
+      }
 
       return Task(
         id: index + 1,
         title: taskTitle,
-        createdDate: DateTime.now().subtract(Duration(days: index * 2)),
-        dueDate: DateTime.now().add(Duration(days: (index % 10) + 1)),
+        createdDate: createdDate,
+        dueDate: dueDate,
+        closedOn: closedOn,
         description: taskDescription,
         followUpCount: followUpCount,
         tag: taskTag,
@@ -91,6 +109,10 @@ class TasksNotifier extends Notifier<List<Task>> {
         haveUnreadEvent: index % 4 == 0,
       );
     });
+
+    list.shuffle();
+
+    return list;
   }
 
 // Helper functions for generating random data
@@ -205,5 +227,24 @@ class TasksNotifier extends Notifier<List<Task>> {
     }
 
     return taskMembers.toSet().toList();
+  }
+
+  void closeTask(Task task) {
+    final tasks = state.toList();
+
+    final index = tasks.indexWhere((t) => t.id == task.id);
+    if (index != -1) {
+      final foundTask = tasks[index];
+      tasks.removeAt(index);
+      tasks.insert(index, foundTask.copyWith(status: EntryStatus.closed));
+      state = tasks;
+    }
+  }
+
+  void deleteTask(Task task) {
+    final tasks = state.toList();
+    tasks.remove(task);
+
+    state = tasks;
   }
 }
