@@ -235,7 +235,31 @@ class TasksNotifier extends Notifier<List<Task>> {
     if (index != -1) {
       final foundTask = tasks[index];
       tasks.removeAt(index);
-      tasks.insert(index, foundTask.copyWith(status: EntryStatus.closed));
+      tasks.insert(
+        index,
+        foundTask.copyWith(
+          status: EntryStatus.closed,
+          closedOn: DateTime.now(),
+        ),
+      );
+      state = tasks;
+    }
+  }
+
+  void reOpenTask(Task task) {
+    final tasks = state.toList();
+
+    final index = tasks.indexWhere((t) => t.id == task.id);
+    if (index != -1) {
+      final foundTask = tasks[index];
+      tasks.removeAt(index);
+      tasks.insert(
+        index,
+        foundTask.copyWith(
+          status: EntryStatus.open,
+          reOpenedOn: DateTime.now(),
+        ),
+      );
       state = tasks;
     }
   }

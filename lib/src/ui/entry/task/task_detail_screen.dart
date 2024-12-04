@@ -66,7 +66,10 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
                 builder: (_) {
                   return TaskInformationSheet(
                     task: task,
-                    onDeleteTap: () {},
+                    onDeleteTap: () {
+                      ref.read(tasksProvider.notifier).deleteTask(task);
+                      context.pop();
+                    },
                   );
                 },
               );

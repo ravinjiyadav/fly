@@ -1,1 +1,1 @@
-enum SortBy { taskAge, dueDate }
+enum SortBy { taskAge, dueDate, followUpCount, }

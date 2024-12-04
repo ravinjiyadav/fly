@@ -7,6 +7,7 @@ class StringKey {
   static const String email = "email";
   static const String askQuestion = "ask_question";
   static const String close = "close";
+  static const String actionReopen = "action_reopen";
   static const String titleTags = "title_tags";
   static const String titleMembers = "title_members";
   static const String phoneNumber = "phone_number";

@@ -11,6 +11,7 @@ class Task extends TEntry with EquatableMixin {
   final TaskFollowUp followUp;
   final Tag? tag;
   final int followUpCount;
+  final DateTime? reOpenedOn;
 
   const Task({
     this.tag,
@@ -22,6 +23,7 @@ class Task extends TEntry with EquatableMixin {
     required super.createdDate,
     required super.dueDate,
     super.closedOn,
+    this.reOpenedOn,
     super.emoticon,
     super.haveUnreadEvent = false,
     super.status = EntryStatus.open,
@@ -38,6 +40,8 @@ class Task extends TEntry with EquatableMixin {
     Emoticon? emoticon,
     DateTime? createdDate,
     DateTime? dueDate,
+    DateTime? closedOn,
+    DateTime? reOpenedOn,
     List<Member>? members,
     EntryStatus? status,
     bool? haveUnreadEvent,
@@ -52,6 +56,8 @@ class Task extends TEntry with EquatableMixin {
       emoticon: emoticon ?? this.emoticon,
       createdDate: createdDate ?? this.createdDate,
       dueDate: dueDate ?? this.dueDate,
+      closedOn: closedOn ?? this.closedOn,
+      reOpenedOn: reOpenedOn ?? this.reOpenedOn,
       members: members ?? this.members,
       status: status ?? this.status,
       haveUnreadEvent: haveUnreadEvent ?? this.haveUnreadEvent,

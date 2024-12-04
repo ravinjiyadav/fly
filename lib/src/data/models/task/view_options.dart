@@ -11,7 +11,7 @@ class ViewOptions extends Equatable {
   const ViewOptions({
     this.groupBy = EntryGroup.none,
     this.sortBy = SortBy.taskAge,
-    this.sortOrder = SortOrder.asc,
+    this.sortOrder = SortOrder.desc,
   });
 
   ViewOptions copyWith({

@@ -4,9 +4,11 @@ import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/branding/widgets/app_list_tile.dart';
 import 'package:taskit/src/branding/widgets/fly_list_divider.dart';
 import 'package:taskit/src/branding/widgets/sheet_appbar.dart';
+import 'package:taskit/src/data/constants/follow_up_start_point.dart';
 import 'package:taskit/src/localization/store/localization_extension.dart';
 import 'package:taskit/src/localization/store/string_key.dart';
 import 'package:taskit/src/ui/settings/widgets/organization_options_view.dart';
+import 'package:taskit/src/utils/recase.dart';
 import 'package:taskit/src/widgets/chevron_icon.dart';
 import 'package:taskit/src/widgets/dc_icon.dart';
 
@@ -36,6 +38,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AppListTile(
+                    leading: const DcIcon.filled(AppIcons.followUp),
+                    title: const Text('Follow-Up Timer Basis'),
+                    trailing: MenuAnchor(
+                      consumeOutsideTap: true,
+                      alignmentOffset: const Offset(-20, 8),
+                      menuChildren: [
+                        for (final entry in FollowUpStartPoint.values)
+                          MenuItemButton(
+                            child: Text(entry.name.titleCase),
+                            onPressed: () {},
+                          ),
+                      ],
+                      builder: (
+                        BuildContext context,
+                        MenuController controller,
+                        Widget? child,
+                      ) {
+                        return InkWell(
+                          onTap: () {
+                            controller.open();
+                          },
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text('Assignee Reply'),
+                              Gap(4),
+                              DcIcon(
+                                AppIcons.upDownChevron,
+                                size: 16,
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  const FlyListDivider.profile(),
+                  AppListTile(
                     leading: const DcIcon.filled(AppIcons.members),
                     title: Text(StringKey.titleMembers.tr()),
                     trailing: const ChevronIcon.right(),
@@ -58,7 +98,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   Column(
                     children: [
                       LanguageSelector(),
-                      Divider(indent: 40),
+                      FlyListDivider.profile(),
                       ThemeToggle(),
                     ],
                   ),

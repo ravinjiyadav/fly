@@ -35,6 +35,12 @@ final groupedTasksProvider =
               (task) => task.dueDate, (a, b) => a.compareTo(b))
           : tasks.sortByCompare(
               (task) => task.dueDate, (a, b) => b.compareTo(a));
+    case SortBy.followUpCount:
+      viewOptions.sortOrder == SortOrder.asc
+          ? tasks.sortByCompare(
+              (task) => task.followUpCount, (a, b) => a.compareTo(b))
+          : tasks.sortByCompare(
+              (task) => task.followUpCount, (a, b) => b.compareTo(a));
       break;
   }
 

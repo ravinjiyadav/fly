@@ -58,6 +58,7 @@ class StringStore {
       'title_theme': 'Brightness',
       'title_tags': 'Tags',
       'title_members': 'Members',
+      'action_reopen': 'Reopen',
     },
     "gu": {
       "title_app_setting": "એપ્લિકેશન સેટિંગ્સ",

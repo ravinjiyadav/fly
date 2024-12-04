@@ -5,9 +5,11 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/branding/spacings.dart';
 import 'package:taskit/src/branding/widgets/sheet_appbar.dart';
+import 'package:taskit/src/data/constants/entry_status.dart';
 import 'package:taskit/src/data/models/task/notice.dart';
 import 'package:taskit/src/extensions/date_extensions.dart';
 import 'package:taskit/src/utils/recase.dart';
+import 'package:taskit/src/widgets/dialogs.dart';
 
 class NoticeInformationSheet extends StatelessWidget {
   const NoticeInformationSheet({
@@ -46,23 +48,32 @@ class NoticeInformationSheet extends StatelessWidget {
               title: Text(member.name),
               trailing: Text(member.role.name.titleCase),
             ),
-          const Divider(),
-          ListTile(
-            leading: Icon(
-              AppIcons.delete,
-              color: Theme.of(context).colorScheme.error,
-            ),
-            title: Text(
-              'Delete',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.error,
-                  ),
-            ),
-            onTap: () {
-              onDeleteTap.call();
-              context.pop();
-            },
-          )
+          if (notice.status != EntryStatus.closed) ...[
+            const Divider(),
+            ListTile(
+              leading: Icon(
+                AppIcons.delete,
+                color: Theme.of(context).colorScheme.error,
+              ),
+              title: Text(
+                'Delete',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+              ),
+              onTap: () {
+                showDeleteConfirmationDialog(
+                  context: context,
+                  title: 'Delete!',
+                  content: 'Are you sure to delete this notice?',
+                  onConfirm: () {
+                    context.pop();
+                    onDeleteTap.call();
+                  },
+                );
+              },
+            )
+          ],
         ],
       ),
     );

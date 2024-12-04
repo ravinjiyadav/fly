@@ -1,0 +1,4 @@
+enum FollowUpStartPoint {
+  assigneeReply,
+  createDate,
+}
