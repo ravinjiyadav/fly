@@ -77,6 +77,16 @@ class EntryRepository implements EntryApi {
       ));
     }
 
+    final tag = ref.read(tagsProvider.notifier).byId(request.tagId);
+
+    final searchIndex = [
+      request.title.toLowerCase(),
+      request.description.toLowerCase(),
+      if (tag != null) tag.label.toLowerCase(),
+      request.emoticon.toLowerCase(),
+      ...members.map((m) => m.name.toLowerCase()),
+    ].join(' ');
+
     final task = Task(
       id: request.id ?? IdGenerator.id(),
       emoticon: request.emoticon.toEmoticon(),
@@ -88,6 +98,7 @@ class EntryRepository implements EntryApi {
       tag: ref.read(tagsProvider.notifier).byId(request.tagId),
       members: members,
       status: request.status.toEntryStatus(),
+      searchIndex: searchIndex,
     );
 
     ref.read(tasksProvider.notifier).addTask(task);

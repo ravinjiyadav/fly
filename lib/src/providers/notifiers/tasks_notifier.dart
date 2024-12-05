@@ -94,6 +94,16 @@ class TasksNotifier extends Notifier<List<Task>> {
             Duration(days: Random().nextInt(5) + 1)); // 1–5 days before dueDate
       }
 
+      final members = _getRandomMembers();
+
+      final searchIndex =[
+        taskTitle.toLowerCase(),
+        taskDescription.toLowerCase(),
+        taskTag.label.toLowerCase(),
+        emoticon.name.toLowerCase(),
+        ...members.map((m)=>m.name.toLowerCase()),
+      ].join(' ');
+
       return Task(
         id: index + 1,
         title: taskTitle,
@@ -104,9 +114,10 @@ class TasksNotifier extends Notifier<List<Task>> {
         followUpCount: followUpCount,
         tag: taskTag,
         status: taskStatus,
-        members: _getRandomMembers(),
+        members: members,
         emoticon: emoticon,
         haveUnreadEvent: index % 4 == 0,
+        searchIndex: searchIndex,
       );
     });
 

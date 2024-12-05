@@ -28,6 +28,7 @@ class Task extends TEntry with EquatableMixin {
     super.haveUnreadEvent = false,
     super.status = EntryStatus.open,
     super.members = const [],
+    super.searchIndex,
   });
 
   Task copyWith({
@@ -45,6 +46,7 @@ class Task extends TEntry with EquatableMixin {
     List<Member>? members,
     EntryStatus? status,
     bool? haveUnreadEvent,
+    String? searchIndex,
   }) {
     return Task(
       followUp: followUp ?? this.followUp,
@@ -61,6 +63,7 @@ class Task extends TEntry with EquatableMixin {
       members: members ?? this.members,
       status: status ?? this.status,
       haveUnreadEvent: haveUnreadEvent ?? this.haveUnreadEvent,
+      searchIndex: searchIndex ?? this.searchIndex,
     );
   }
 
@@ -80,14 +83,3 @@ class Task extends TEntry with EquatableMixin {
         haveUnreadEvent,
       ];
 }
-
-//1. Task Emoticons
-//
-// 2. Task Age Calculation in 'days'
-// - 'current date and time' minus 'date and time of creation'. This is only for Open tasks.
-//
-// 3. Performance Benchmark: While onboarding any employee, set monthly benchmarks on three metrics for each employee
-//
-// - # of open tasks less than X
-// - % of Poorly Closed tasks less than Y%
-// - Avg age of open tasks less than Z days

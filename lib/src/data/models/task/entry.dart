@@ -13,6 +13,7 @@ abstract class TEntry {
   final List<Member> members;
   final EntryStatus status;
   final bool haveUnreadEvent;
+  final String searchIndex;
 
   const TEntry({
     required this.id,
@@ -25,5 +26,6 @@ abstract class TEntry {
     this.status = EntryStatus.open,
     this.members = const [],
     this.haveUnreadEvent = false,
+    this.searchIndex = '',
   });
 }

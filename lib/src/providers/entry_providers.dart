@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/data/constants/entry_group.dart';
 import 'package:taskit/src/data/constants/entry_status.dart';
 import 'package:taskit/src/data/constants/member_role.dart';
+import 'package:taskit/src/data/constants/search_scope.dart';
 import 'package:taskit/src/data/constants/sort_by.dart';
 import 'package:taskit/src/data/constants/sort_order.dart';
 import 'package:taskit/src/data/models/member/member.dart';
 import 'package:taskit/src/logger/dc_logger.dart';
+import 'package:taskit/src/providers/notifiers/search_keyword_notifier.dart';
 import 'package:taskit/src/providers/notifiers/view_options_notifier.dart';
 
 import '../data/models/filters/filter.dart';
@@ -18,11 +20,16 @@ final groupedTasksProvider =
     StateProvider.autoDispose<Map<dynamic, List<Task>>>((ref) {
   final viewOptions = ref.watch(viewOptionsProvider);
 
+  final searchKeyword = ref.watch(searchKeywordProvider(SearchScope.task));
+
+  logD('Group task search keyword $searchKeyword');
+
   final tasks = ref.watch(tasksProvider.select(
     (s) => s
         .where((test) =>
             test.status != EntryStatus.closed &&
-            _filterValidationCondition(test, viewOptions.filter))
+            _filterValidationCondition(test, viewOptions.filter) &&
+            _searchKeywordFilter(test, searchKeyword))
         .toList(),
   ));
 
@@ -83,12 +90,10 @@ Map<Member, List<Task>> _groupByAssignee(List<Task> tasks) {
   return groupedByMember;
 }
 
-
-
 bool _filterValidationCondition(Task task, Filter filter) {
   // Check emoticon filter
   if (filter.emoticon.options.isNotEmpty) {
-    final emoticonFilter = filter.emoticon!;
+    final emoticonFilter = filter.emoticon;
     if (emoticonFilter.include &&
         !emoticonFilter.options.contains(task.emoticon)) {
       return false; // Task emoticon not in include filter
@@ -101,9 +106,10 @@ bool _filterValidationCondition(Task task, Filter filter) {
 
   // Check tag filter
   if (filter.tag.options.isNotEmpty) {
-    final tagFilter = filter.tag!;
-    if (task.tag == null)
+    final tagFilter = filter.tag;
+    if (task.tag == null) {
       return false; // No tag in task, but filter expects tags
+    }
     if (tagFilter.include && !tagFilter.options.contains(task.tag)) {
       return false; // Task tag not in include filter
     }
@@ -113,8 +119,8 @@ bool _filterValidationCondition(Task task, Filter filter) {
   }
 
   // Check member filter
-  if (filter.member .options.isNotEmpty) {
-    final memberFilter = filter.member!;
+  if (filter.member.options.isNotEmpty) {
+    final memberFilter = filter.member;
     final taskMemberIds = task.members.map((m) => m.id).toList();
     final filterMemberIds = memberFilter.options.map((m) => m.id).toList();
     if (memberFilter.include && !taskMemberIds.any(filterMemberIds.contains)) {
@@ -126,6 +132,14 @@ bool _filterValidationCondition(Task task, Filter filter) {
   }
 
   return true; // Task satisfies all filter conditions
+}
+
+bool _searchKeywordFilter(Task task, String keyword) {
+  if (keyword.isEmpty) {
+    return true;
+  }
+
+  return task.searchIndex.contains(keyword.toLowerCase());
 }
 
 final tasksMetricProvider = StateProvider.autoDispose<TasksMetric>((ref) {

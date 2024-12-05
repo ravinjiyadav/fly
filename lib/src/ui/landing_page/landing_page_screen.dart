@@ -6,9 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:taskit/src/branding/app_icons.dart';
-import 'package:taskit/src/data/constants/emoticon.dart';
-import 'package:taskit/src/data/models/filters/filter.dart';
-import 'package:taskit/src/providers/notifiers/view_options_notifier.dart';
+import 'package:taskit/src/data/constants/search_scope.dart';
+import 'package:taskit/src/providers/notifiers/search_keyword_notifier.dart';
 import 'package:taskit/src/router/route_paths.dart';
 import 'package:taskit/src/ui/landing_page/metric_bar.dart';
 import 'package:taskit/src/ui/landing_page/task_list_view.dart';
@@ -19,14 +18,27 @@ import 'package:taskit/src/utils/app_haptics.dart';
 
 import '../../branding/app_colors.dart';
 
-class LandingPageScreen extends StatefulWidget {
+class LandingPageScreen extends ConsumerStatefulWidget {
   const LandingPageScreen({super.key});
 
   @override
-  State<LandingPageScreen> createState() => _LandingPageScreenState();
+  ConsumerState<LandingPageScreen> createState() => _LandingPageScreenState();
 }
 
-class _LandingPageScreenState extends State<LandingPageScreen> {
+class _LandingPageScreenState extends ConsumerState<LandingPageScreen> {
+  late final TextEditingController _searchController;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController()
+      ..addListener(() {
+        ref
+            .read(searchKeywordProvider(SearchScope.task).notifier)
+            .updateKeyword(_searchController.text);
+      });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,24 +46,15 @@ class _LandingPageScreenState extends State<LandingPageScreen> {
         automaticallyImplyLeading: false,
         title: OrgHeaderTitle(onTap: _openProfileScreen),
         actions: [
-          Consumer(
-            builder: (context,ref,child) {
-              return IconButton(
-                onPressed: () {
-                  ref.read(viewOptionsProvider.notifier).filter = Filter(
-                    emoticon: FilterOption(include: true, options: [
-                      Emoticon.happy,
-                      Emoticon.dislike,
-                    ])
-                  );
-                },
-                icon: const Icon(
-                  LucideIcons.sparkles,
-                  color: Colors.teal,
-                ),
-              );
-            }
-          ),
+          Consumer(builder: (context, ref, child) {
+            return IconButton(
+              onPressed: () {},
+              icon: const Icon(
+                LucideIcons.sparkles,
+                color: Colors.teal,
+              ),
+            );
+          }),
         ],
       ),
       floatingActionButton: FloatingActionButton(
@@ -63,19 +66,22 @@ class _LandingPageScreenState extends State<LandingPageScreen> {
       bottomNavigationBar: const MetricBar(),
       body: SafeArea(
         child: CustomScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
             const SliverGap(16),
-            const SliverToBoxAdapter(
+            SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.only(left: 16, right: 8),
+                padding: const EdgeInsets.only(left: 16, right: 8),
                 child: Row(
                   children: [
                     Expanded(
-                        child: CupertinoSearchTextField(
-                      placeholder: 'Search By Task name, content, etc.',
-                    )),
-                    Gap(8),
-                    FilterGroupingIcon(),
+                      child: CupertinoSearchTextField(
+                        controller: _searchController,
+                        placeholder: 'Search By Task name, content, etc.',
+                      ),
+                    ),
+                    const Gap(8),
+                    const FilterGroupingIcon(),
                   ],
                 ),
               ),

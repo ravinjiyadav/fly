@@ -16,7 +16,6 @@ class FilterGroupingIcon extends ConsumerWidget {
     final selectedColor = Theme.of(context).colorScheme.secondary;
     final viewOptions = ref.watch(viewOptionsProvider);
 
-
     return Badge(
       alignment: const Alignment(0.7, -0.7),
       isLabelVisible: viewOptions != const ViewOptions(),
