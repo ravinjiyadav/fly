@@ -32,4 +32,23 @@ class TagsNotifier extends Notifier<List<Tag>> {
 
     return state.firstWhereOrNull((e) => e.id == tagId);
   }
+
+  void addTag(Tag tag) {
+    state = [...state, tag];
+  }
+
+  void updateTag(int index, String newLabel) {
+    final updatedTag = state[index].copyWith(label: newLabel);
+    state = [
+      for (int i = 0; i < state.length; i++)
+        if (i == index) updatedTag else state[i]
+    ];
+  }
+
+  void removeTag(int index) {
+    state = [
+      for (int i = 0; i < state.length; i++)
+        if (i != index) state[i]
+    ];
+  }
 }

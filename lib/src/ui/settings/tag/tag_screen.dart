@@ -8,8 +8,9 @@ class TagScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // TODO: implement build
     final tags = ref.watch(tagsProvider);
+    final tagsNotifier = ref.read(tagsProvider.notifier);
+
     return Scaffold(
       appBar: AppBar(
         title: const Text("Tag screen"),
@@ -21,7 +22,7 @@ class TagScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(16.0),
             child: ElevatedButton.icon(
               onPressed: () {
-                showAddEditDialog(context, tags, false, 0);
+                showAddEditDialog(context, tagsNotifier, false, 0);
               },
               icon: const Icon(Icons.add),
               label: const Text("Create New Label"),
@@ -52,7 +53,7 @@ class TagScreen extends ConsumerWidget {
                       IconButton(
                         icon: const Icon(Icons.delete, size: 25),
                         onPressed: () {
-                          tags.removeAt(index);
+                          tagsNotifier.removeTag(index);
                         },
                       ),
                       IconButton(
@@ -61,7 +62,7 @@ class TagScreen extends ConsumerWidget {
                           tagController.text = tags[index]
                               .label; // Populate the text field with the current text
 
-                          showAddEditDialog(context, tags, true, index);
+                          showAddEditDialog(context, tagsNotifier, true, index);
                         },
                       ),
                     ],
@@ -76,7 +77,7 @@ class TagScreen extends ConsumerWidget {
   }
 
   void showAddEditDialog(
-      BuildContext context, List<Tag> tags, bool isEdit, int index) {
+      BuildContext context, TagsNotifier tagsNotifier, bool isEdit, int index) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -99,17 +100,20 @@ class TagScreen extends ConsumerWidget {
               onPressed: () {
                 if (tagController.text.isNotEmpty) {
                   if (isEdit) {
-                    tags[index] =
-                        Tag(id: tags[0].id, label: tagController.text);
+                    tagsNotifier.updateTag(index, tagController.text);
                   } else {
-                    tags.add(Tag(id: 6, label: tagController.text));
+                    tagsNotifier.addTag(
+                      Tag(
+                          id: DateTime.now().millisecondsSinceEpoch,
+                          label: tagController.text),
+                    );
                   }
 
                   tagController.clear();
                 }
                 Navigator.of(context).pop();
               },
-              child: Text(isEdit ? "Update" : "Add"),
+              child: Text(isEdit ? "Update" : "Addkk"),
             ),
           ],
         );

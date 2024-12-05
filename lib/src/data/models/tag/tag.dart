@@ -13,4 +13,14 @@ class Tag extends Equatable{
 
   @override
   List<Object?> get props => [id,color,label];
+
+  Tag copyWith({
+    int? id,
+    String? label,
+  }) {
+    return Tag(
+      id: id ?? this.id,
+      label: label ?? this.label,
+    );
+  }
 }
