@@ -5,6 +5,7 @@ import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/branding/spacings.dart';
 import 'package:taskit/src/branding/widgets/app_list_tile.dart';
 import 'package:taskit/src/branding/widgets/sheet_appbar.dart';
+import 'package:taskit/src/data/constants/content_scope.dart';
 import 'package:taskit/src/data/constants/emoticon.dart';
 import 'package:taskit/src/data/constants/entry_group.dart';
 import 'package:taskit/src/data/constants/sort_by.dart';
@@ -17,13 +18,19 @@ import 'package:taskit/src/utils/recase.dart';
 import 'package:taskit/src/widgets/dc_icon.dart';
 
 class FilterSheet extends ConsumerWidget {
-  const FilterSheet({super.key});
+  const FilterSheet({
+    super.key,
+    this.scope = ContentScope.task,
+  });
+
+  final ContentScope scope;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedColor = Theme.of(context).colorScheme.secondary;
-    final viewOptions = ref.watch(viewOptionsProvider);
+    final viewOptions = ref.watch(viewOptionsProvider(scope));
     final tags = ref.watch(tagsProvider);
+    final notifier = ref.read(viewOptionsProvider(scope).notifier);
 
     return Material(
       child: CustomScrollView(
@@ -65,8 +72,7 @@ class FilterSheet extends ConsumerWidget {
                       for (final option in EntryGroup.values)
                         MenuItemButton(
                           onPressed: () {
-                            ref.read(viewOptionsProvider.notifier).groupBy =
-                                option;
+                            notifier.groupBy = option;
                           },
                           leadingIcon: DcIcon(
                             option.toIconData(),
@@ -118,8 +124,7 @@ class FilterSheet extends ConsumerWidget {
                       for (final option in SortBy.values)
                         MenuItemButton(
                           onPressed: () {
-                            ref.read(viewOptionsProvider.notifier).sortBy =
-                                option;
+                            notifier.sortBy = option;
                           },
                           child: Text(
                             option.name.titleCase,
@@ -145,8 +150,7 @@ class FilterSheet extends ConsumerWidget {
                     children: [
                       IconButton(
                           onPressed: () {
-                            ref.read(viewOptionsProvider.notifier).sortOrder =
-                                SortOrder.asc;
+                            notifier.sortOrder = SortOrder.asc;
                           },
                           icon: DcIcon(
                             AppIcons.asc,
@@ -156,8 +160,7 @@ class FilterSheet extends ConsumerWidget {
                           )),
                       IconButton(
                         onPressed: () {
-                          ref.read(viewOptionsProvider.notifier).sortOrder =
-                              SortOrder.desc;
+                          notifier.sortOrder = SortOrder.desc;
                         },
                         icon: DcIcon(
                           AppIcons.desc,
@@ -189,9 +192,7 @@ class FilterSheet extends ConsumerWidget {
                           size: 32,
                         ),
                         onPressed: () {
-                          ref
-                              .read(viewOptionsProvider.notifier)
-                              .updateEmoticon(emoticon);
+                          notifier.updateEmoticon(emoticon);
                         },
                         icon: DcIcon(
                           emoticon.toIcon(),
@@ -216,9 +217,7 @@ class FilterSheet extends ConsumerWidget {
                         label: Text(tag.label),
                         selected: viewOptions.filter.tag.options.contains(tag),
                         onSelected: (bool flag) {
-                          ref
-                              .read(viewOptionsProvider.notifier)
-                              .updateTags(tag);
+                          notifier.updateTags(tag);
                         },
                       ),
                   ],
@@ -227,9 +226,7 @@ class FilterSheet extends ConsumerWidget {
               ],
             ),
           ),
-          const SliverToBoxAdapter(
-            child: AssigneeFilters(),
-          ),
+          SliverToBoxAdapter(child: AssigneeFilters(scope: scope)),
           const SliverGap(16),
           SliverToBoxAdapter(
             child: Center(
@@ -237,7 +234,7 @@ class FilterSheet extends ConsumerWidget {
                 style: TextButton.styleFrom(
                     foregroundColor: Theme.of(context).colorScheme.error),
                 onPressed: () {
-                  ref.read(viewOptionsProvider.notifier).reset();
+                  notifier.reset();
                 },
                 child: const Text('Reset Filters'),
               ),

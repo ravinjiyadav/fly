@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/data/constants/entry_group.dart';
 import 'package:taskit/src/data/constants/entry_status.dart';
 import 'package:taskit/src/data/constants/member_role.dart';
-import 'package:taskit/src/data/constants/search_scope.dart';
+import 'package:taskit/src/data/constants/content_scope.dart';
 import 'package:taskit/src/data/constants/sort_by.dart';
 import 'package:taskit/src/data/constants/sort_order.dart';
 import 'package:taskit/src/data/models/member/member.dart';
@@ -18,9 +18,9 @@ import 'notifiers/tasks_notifier.dart';
 
 final groupedTasksProvider =
     StateProvider.autoDispose<Map<dynamic, List<Task>>>((ref) {
-  final viewOptions = ref.watch(viewOptionsProvider);
+  final viewOptions = ref.watch(viewOptionsProvider(ContentScope.task));
 
-  final searchKeyword = ref.watch(searchKeywordProvider(SearchScope.task));
+  final searchKeyword = ref.watch(searchKeywordProvider(ContentScope.task));
 
   logD('Group task search keyword $searchKeyword');
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:taskit/src/data/constants/content_scope.dart';
 import 'package:taskit/src/providers/entry_providers.dart';
 import 'package:taskit/src/providers/notifiers/view_options_notifier.dart';
 import 'package:taskit/src/router/route_paths.dart';
@@ -22,7 +23,7 @@ class MetricBar extends ConsumerWidget {
             value: '${metrics.openTask}',
             label: 'Open Tasks',
             onTap: () {
-              ref.read(viewOptionsProvider.notifier).onOpenTaskTap();
+              ref.read(viewOptionsProvider(ContentScope.task).notifier).onOpenTaskTap();
             },
           ),
           MetricItem(

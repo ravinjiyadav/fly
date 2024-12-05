@@ -7,6 +7,7 @@ import 'package:taskit/src/providers/notifiers/notices_notifier.dart';
 import 'package:taskit/src/router/route_paths.dart';
 import 'package:taskit/src/ui/base_consumer_state.dart';
 import 'package:taskit/src/ui/entry/notice/list/notice_list_screen_vm.dart';
+import 'package:taskit/src/widgets/search_filter_bar.dart';
 
 import 'notice_list_tile.dart';
 
@@ -29,6 +30,7 @@ class _NoticeListScreenState
       ),
       body: CustomScrollView(
         slivers: [
+          const SliverToBoxAdapter(child: SearchFilterBar.notice()),
           SliverList.separated(
             separatorBuilder: (context, index) => const FlyListDivider(),
             itemBuilder: (context, index) {

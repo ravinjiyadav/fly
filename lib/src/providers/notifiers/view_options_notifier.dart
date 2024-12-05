@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/data/constants/emoticon.dart';
 import 'package:taskit/src/data/constants/entry_group.dart';
+import 'package:taskit/src/data/constants/content_scope.dart';
 import 'package:taskit/src/data/constants/sort_by.dart';
 import 'package:taskit/src/data/constants/sort_order.dart';
 import 'package:taskit/src/data/models/filters/filter.dart';
@@ -9,11 +10,11 @@ import 'package:taskit/src/data/models/member/member.dart';
 import 'package:taskit/src/data/models/tag/tag.dart';
 
 final viewOptionsProvider =
-    NotifierProvider<ViewOptionsNotifier, ViewOptions>(ViewOptionsNotifier.new);
+    NotifierProvider.autoDispose.family<ViewOptionsNotifier, ViewOptions,ContentScope>(ViewOptionsNotifier.new);
 
-class ViewOptionsNotifier extends Notifier<ViewOptions> {
+class ViewOptionsNotifier extends AutoDisposeFamilyNotifier<ViewOptions,ContentScope> {
   @override
-  ViewOptions build() {
+  ViewOptions build(ContentScope arg) {
     return const ViewOptions();
   }
 

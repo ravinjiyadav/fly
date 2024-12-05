@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/branding/widgets/app_list_tile.dart';
+import 'package:taskit/src/data/constants/content_scope.dart';
 import 'package:taskit/src/data/models/member/member.dart';
 import 'package:taskit/src/providers/notifiers/members_notifier.dart';
 import 'package:taskit/src/providers/notifiers/view_options_notifier.dart';
@@ -14,13 +15,16 @@ import 'package:taskit/src/widgets/dc_icon.dart';
 class AssigneeFilters extends ConsumerWidget {
   const AssigneeFilters({
     super.key,
+    this.scope = ContentScope.task,
   });
+
+  final ContentScope scope;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final members = ref.watch(membersProvider);
-    final selectedMembers =
-        ref.watch(viewOptionsProvider.select((s) => s.filter.member.options));
+    final selectedMembers = ref.watch(
+        viewOptionsProvider(scope).select((s) => s.filter.member.options));
     Widget? trailing;
 
     bool toShowSearchableMembers = members.length > 4;
@@ -63,7 +67,7 @@ class AssigneeFilters extends ConsumerWidget {
           padding: const EdgeInsets.only(left: 16, right: 8),
           child: AppListTile(
             dense: false,
-            title: Text('Assignee'),
+            title: const Text('Assignee'),
             trailing: trailing,
           ),
         ),
@@ -83,7 +87,9 @@ class AssigneeFilters extends ConsumerWidget {
                   label: Text(member.name),
                   selected: selectedMembers.contains(member),
                   onSelected: (bool flag) {
-                    ref.read(viewOptionsProvider.notifier).updateMember(member);
+                    ref
+                        .read(viewOptionsProvider(scope).notifier)
+                        .updateMember(member);
                   },
                 );
               },
@@ -105,7 +111,9 @@ class AssigneeFilters extends ConsumerWidget {
         return MemberPickerSheet(
           selected: selected,
           onSelected: (List<Member> members) {
-            ref.read(viewOptionsProvider.notifier).updateMembers(members);
+            ref
+                .read(viewOptionsProvider(scope).notifier)
+                .updateMembers(members);
           },
         );
       },
