@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/data/constants/entry_group.dart';
+import 'package:taskit/src/data/models/filters/view_options.dart';
 import 'package:taskit/src/extensions/entry_extensions.dart';
 import 'package:taskit/src/providers/notifiers/view_options_notifier.dart';
+import 'package:taskit/src/ui/landing_page/filter/filter_sheet.dart';
 import 'package:taskit/src/utils/recase.dart';
 
 class FilterGroupingIcon extends ConsumerWidget {
@@ -13,6 +15,24 @@ class FilterGroupingIcon extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedColor = Theme.of(context).colorScheme.secondary;
     final viewOptions = ref.watch(viewOptionsProvider);
+
+
+    return Badge(
+      alignment: const Alignment(0.7, -0.7),
+      isLabelVisible: viewOptions != const ViewOptions(),
+      child: IconButton(
+        onPressed: () {
+          showModalBottomSheet(
+            isScrollControlled: true,
+            context: context,
+            builder: (_) {
+              return const FilterSheet();
+            },
+          );
+        },
+        icon: const Icon(AppIcons.filterGroup),
+      ),
+    );
 
     return MenuAnchor(
       alignmentOffset: const Offset(-98, 1),

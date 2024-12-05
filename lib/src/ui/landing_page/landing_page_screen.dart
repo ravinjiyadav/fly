@@ -1,14 +1,19 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:taskit/src/branding/app_icons.dart';
+import 'package:taskit/src/data/constants/emoticon.dart';
+import 'package:taskit/src/data/models/filters/filter.dart';
+import 'package:taskit/src/providers/notifiers/view_options_notifier.dart';
 import 'package:taskit/src/router/route_paths.dart';
 import 'package:taskit/src/ui/landing_page/metric_bar.dart';
 import 'package:taskit/src/ui/landing_page/task_list_view.dart';
 import 'package:taskit/src/ui/landing_page/widget/filter_grouping_icon.dart';
+import 'package:taskit/src/ui/landing_page/widget/org_header_title.dart';
 import 'package:taskit/src/ui/settings/profile_screen.dart';
 import 'package:taskit/src/utils/app_haptics.dart';
 
@@ -27,35 +32,26 @@ class _LandingPageScreenState extends State<LandingPageScreen> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: InkWell(
-          onTap: _openProfileScreen,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              CircleAvatar(
-                child: Text(
-                  'AB',
-                  style: Theme.of(context).textTheme.labelSmall,
-                ),
-                radius: 16,
-              ),
-              const Gap(8),
-              const Text('Zoyo'),
-              const Gap(2),
-              const Icon(
-                AppIcons.downChevron,
-                size: 20,
-              ),
-            ],
-          ),
-        ),
+        title: OrgHeaderTitle(onTap: _openProfileScreen),
         actions: [
-          IconButton(
-              onPressed: () {},
-              icon: const Icon(
-                LucideIcons.sparkles,
-                color: Colors.teal,
-              ))
+          Consumer(
+            builder: (context,ref,child) {
+              return IconButton(
+                onPressed: () {
+                  ref.read(viewOptionsProvider.notifier).filter = Filter(
+                    emoticon: FilterOption(include: true, options: [
+                      Emoticon.happy,
+                      Emoticon.dislike,
+                    ])
+                  );
+                },
+                icon: const Icon(
+                  LucideIcons.sparkles,
+                  color: Colors.teal,
+                ),
+              );
+            }
+          ),
         ],
       ),
       floatingActionButton: FloatingActionButton(

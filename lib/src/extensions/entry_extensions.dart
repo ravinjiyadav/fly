@@ -13,6 +13,16 @@ extension EmoticonsExtensions on Emoticon {
       Emoticon.dislike => '👎',
     };
   }
+
+  IconData toIcon() {
+    return switch (this) {
+      Emoticon.neutral => AppIcons.neutral,
+      Emoticon.happy => AppIcons.happy,
+      Emoticon.anger => AppIcons.anger,
+      Emoticon.like => AppIcons.like,
+      Emoticon.dislike => AppIcons.dislike,
+    };
+  }
 }
 
 extension EntryGroupX on EntryGroup {

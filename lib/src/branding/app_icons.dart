@@ -23,6 +23,13 @@ class AppIcons {
   static const IconData members = LucideIcons.users;
   static const IconData createOrg = LucideIcons.packagePlus;
   static const IconData followUp = LucideIcons.messageCircleReply;
+  static const IconData asc = LucideIcons.arrowDownNarrowWide;
+  static const IconData desc = LucideIcons.arrowUpWideNarrow;
+  static const IconData neutral = LucideIcons.meh;
+  static const IconData happy = LucideIcons.smile;
+  static const IconData anger = LucideIcons.angry;
+  static const IconData like = LucideIcons.thumbsUp;
+  static const IconData dislike = LucideIcons.thumbsDown;
 
   static const IconData addLineItem = LucideIcons.packagePlus;
   static const IconData addSalesPerson = LucideIcons.userRoundPlus;

@@ -1,4 +1,6 @@
-class Tag {
+import 'package:equatable/equatable.dart';
+
+class Tag extends Equatable{
   final int id;
   final String color;
   final String label;
@@ -8,4 +10,7 @@ class Tag {
     required this.label,
     this.color = '#FF5252',
   });
+
+  @override
+  List<Object?> get props => [id,color,label];
 }

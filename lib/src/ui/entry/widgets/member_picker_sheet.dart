@@ -22,7 +22,7 @@ class MemberPickerSheet extends ConsumerStatefulWidget {
 
 class _MemberPickerSheetState extends ConsumerState<MemberPickerSheet> {
   late final List<Member> _members;
-  Set<Member> _selected = {};
+  final Set<Member> _selected = {};
   bool showClear = false;
 
   @override

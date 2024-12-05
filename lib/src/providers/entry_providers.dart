@@ -9,17 +9,22 @@ import 'package:taskit/src/data/models/member/member.dart';
 import 'package:taskit/src/logger/dc_logger.dart';
 import 'package:taskit/src/providers/notifiers/view_options_notifier.dart';
 
+import '../data/models/filters/filter.dart';
 import '../data/models/task/task.dart';
 import '../data/models/task/tasks_metric.dart';
 import 'notifiers/tasks_notifier.dart';
 
 final groupedTasksProvider =
     StateProvider.autoDispose<Map<dynamic, List<Task>>>((ref) {
-  final tasks = ref.watch(tasksProvider.select(
-    (s) => s.where((test) => test.status != EntryStatus.closed).toList(),
-  ));
-
   final viewOptions = ref.watch(viewOptionsProvider);
+
+  final tasks = ref.watch(tasksProvider.select(
+    (s) => s
+        .where((test) =>
+            test.status != EntryStatus.closed &&
+            _filterValidationCondition(test, viewOptions.filter))
+        .toList(),
+  ));
 
   switch (viewOptions.sortBy) {
     case SortBy.taskAge:
@@ -76,6 +81,51 @@ Map<Member, List<Task>> _groupByAssignee(List<Task> tasks) {
   }
 
   return groupedByMember;
+}
+
+
+
+bool _filterValidationCondition(Task task, Filter filter) {
+  // Check emoticon filter
+  if (filter.emoticon.options.isNotEmpty) {
+    final emoticonFilter = filter.emoticon!;
+    if (emoticonFilter.include &&
+        !emoticonFilter.options.contains(task.emoticon)) {
+      return false; // Task emoticon not in include filter
+    }
+    if (!emoticonFilter.include &&
+        emoticonFilter.options.contains(task.emoticon)) {
+      return false; // Task emoticon in exclude filter
+    }
+  }
+
+  // Check tag filter
+  if (filter.tag.options.isNotEmpty) {
+    final tagFilter = filter.tag!;
+    if (task.tag == null)
+      return false; // No tag in task, but filter expects tags
+    if (tagFilter.include && !tagFilter.options.contains(task.tag)) {
+      return false; // Task tag not in include filter
+    }
+    if (!tagFilter.include && tagFilter.options.contains(task.tag)) {
+      return false; // Task tag in exclude filter
+    }
+  }
+
+  // Check member filter
+  if (filter.member .options.isNotEmpty) {
+    final memberFilter = filter.member!;
+    final taskMemberIds = task.members.map((m) => m.id).toList();
+    final filterMemberIds = memberFilter.options.map((m) => m.id).toList();
+    if (memberFilter.include && !taskMemberIds.any(filterMemberIds.contains)) {
+      return false; // No matching member in include filter
+    }
+    if (!memberFilter.include && taskMemberIds.any(filterMemberIds.contains)) {
+      return false; // Matching member in exclude filter
+    }
+  }
+
+  return true; // Task satisfies all filter conditions
 }
 
 final tasksMetricProvider = StateProvider.autoDispose<TasksMetric>((ref) {

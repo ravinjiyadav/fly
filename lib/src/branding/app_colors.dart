@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 class AppColors {
   const AppColors._();
 
-  static Color closeGrey = const Color(0xFF808080);
-  static Color positiveGreen = const Color(0xFFDFF6DD);
-  static Color green = const Color(0xff136f63);
+  static const Color closeGrey = Color(0xFF808080);
+  static const Color positiveGreen = Color(0xFFDFF6DD);
+  static const Color green = Color(0xff136f63);
   static const successColor = Color(0xFFFFFFFF);
   static const crimsonRed = Color(0xffb00300);
   static const crimsonRedBg = Color(0xfff9e3e3);
@@ -20,4 +20,13 @@ class AppColors {
   static const transactionBorderColor = Color(0xfff1f1f1);
   static const linkColor = Colors.blue;
   static const yellow = Color(0xFFFDB813);
+
+  static const List<Color> bgColors = [
+    positiveGreen,
+    crimsonRedBg,
+    bronzeYellowBg,
+    rhinoBg,
+    darkSeaGreenBg,
+    transactionBg,
+  ];
 }
