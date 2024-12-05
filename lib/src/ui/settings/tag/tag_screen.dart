@@ -25,7 +25,7 @@ class TagScreen extends ConsumerWidget {
                 showAddEditDialog(context, tagsNotifier, false, 0);
               },
               icon: const Icon(Icons.add),
-              label: const Text("Create New Label"),
+              label: const Text("Create New Tag"),
             ),
           ),
           Expanded(
