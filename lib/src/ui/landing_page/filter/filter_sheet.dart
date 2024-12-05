@@ -201,32 +201,37 @@ class FilterSheet extends ConsumerWidget {
                       )
                   ],
                 ),
-                const Gap(8),
-                Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: Text(
-                    'Tags',
-                    style: Theme.of(context).textTheme.bodyLarge,
+                if (scope != ContentScope.notice) ...[
+                  const Gap(8),
+                  Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(
+                      'Tags',
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
                   ),
-                ),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final tag in tags)
-                      ChoiceChip(
-                        label: Text(tag.label),
-                        selected: viewOptions.filter.tag.options.contains(tag),
-                        onSelected: (bool flag) {
-                          notifier.updateTags(tag);
-                        },
-                      ),
-                  ],
-                ),
-                const Gap(8),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final tag in tags)
+                        ChoiceChip(
+                          label: Text(tag.label),
+                          selected:
+                              viewOptions.filter.tag.options.contains(tag),
+                          onSelected: (bool flag) {
+                            notifier.updateTags(tag);
+                          },
+                        ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
-          SliverToBoxAdapter(child: AssigneeFilters(scope: scope)),
+          if (scope != ContentScope.notice) ...[
+            const SliverGap(8),
+            SliverToBoxAdapter(child: AssigneeFilters(scope: scope)),
+          ],
           const SliverGap(16),
           SliverToBoxAdapter(
             child: Center(

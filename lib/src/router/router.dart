@@ -6,7 +6,7 @@ import 'package:taskit/src/ui/entry/create/create_entry_screen.dart';
 import 'package:taskit/src/ui/entry/notice/detail/notice_detail_screen.dart';
 import 'package:taskit/src/ui/entry/notice/list/notice_list_screen.dart';
 import 'package:taskit/src/ui/entry/task/task_detail_screen.dart';
-import 'package:taskit/src/ui/entry/task/task_history_screen.dart';
+import 'package:taskit/src/ui/entry/task/closed_task_screen.dart';
 import 'package:taskit/src/ui/landing_page/landing_page_screen.dart';
 
 import '../data/models/task/entry.dart';
@@ -82,7 +82,7 @@ class RouterNotifier extends Notifier<GoRouter> {
           pageBuilder: (context, state) {
             return const MaterialWithModalsPageRoutePage(
               name: RoutePath.taskHistory,
-              child: TaskHistoryScreen(),
+              child: ClosedTaskScreen(),
             );
           },
         ),

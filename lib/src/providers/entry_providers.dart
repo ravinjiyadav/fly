@@ -1,26 +1,29 @@
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:taskit/src/data/constants/content_scope.dart';
 import 'package:taskit/src/data/constants/entry_group.dart';
 import 'package:taskit/src/data/constants/entry_status.dart';
 import 'package:taskit/src/data/constants/member_role.dart';
-import 'package:taskit/src/data/constants/content_scope.dart';
 import 'package:taskit/src/data/constants/sort_by.dart';
 import 'package:taskit/src/data/constants/sort_order.dart';
 import 'package:taskit/src/data/models/member/member.dart';
+import 'package:taskit/src/data/models/task/entry.dart';
 import 'package:taskit/src/logger/dc_logger.dart';
+import 'package:taskit/src/providers/notifiers/notices_notifier.dart';
 import 'package:taskit/src/providers/notifiers/search_keyword_notifier.dart';
 import 'package:taskit/src/providers/notifiers/view_options_notifier.dart';
 
 import '../data/models/filters/filter.dart';
+import '../data/models/task/notice.dart';
 import '../data/models/task/task.dart';
 import '../data/models/task/tasks_metric.dart';
 import 'notifiers/tasks_notifier.dart';
 
-final groupedTasksProvider =
-    StateProvider.autoDispose<Map<dynamic, List<Task>>>((ref) {
-  final viewOptions = ref.watch(viewOptionsProvider(ContentScope.task));
+final groupedTasksProvider = StateProvider.autoDispose
+    .family<Map<dynamic, List<Task>>, ContentScope>((ref, scope) {
+  final viewOptions = ref.watch(viewOptionsProvider(scope));
 
-  final searchKeyword = ref.watch(searchKeywordProvider(ContentScope.task));
+  final searchKeyword = ref.watch(searchKeywordProvider(scope));
 
   logD('Group task search keyword $searchKeyword');
 
@@ -64,16 +67,48 @@ final groupedTasksProvider =
   };
 });
 
-final closedTasksProviders = StateProvider.autoDispose<List<Task>>((ref) {
-  final tasks = ref.watch(tasksProvider.select(
-    (s) => s.where((test) => test.status == EntryStatus.closed).toList(),
+final groupedNoticesProvider =
+    StateProvider.autoDispose<Map<dynamic, List<Notice>>>((ref) {
+  const scope = ContentScope.notice;
+
+  final viewOptions = ref.watch(viewOptionsProvider(scope));
+
+  final searchKeyword = ref.watch(searchKeywordProvider(scope));
+
+  logD('Group task search keyword $searchKeyword');
+
+  final notices = ref.watch(noticesProvider.select(
+    (s) => s
+        .where((test) =>
+            _filterValidationCondition(test, viewOptions.filter) &&
+            _searchKeywordFilter(test, searchKeyword))
+        .toList(),
   ));
 
-  ref.onDispose(() {
-    logD('Closed Tasks provider disposed');
-  });
+  switch (viewOptions.sortBy) {
+    case SortBy.taskAge:
+      viewOptions.sortOrder == SortOrder.asc
+          ? notices.sortByCompare(
+              (task) => task.createdDate, (a, b) => a.compareTo(b))
+          : notices.sortByCompare(
+              (task) => task.createdDate, (a, b) => b.compareTo(a));
+      break;
+    case SortBy.dueDate:
+      viewOptions.sortOrder == SortOrder.asc
+          ? notices.sortByCompare(
+              (task) => task.dueDate, (a, b) => a.compareTo(b))
+          : notices.sortByCompare(
+              (task) => task.dueDate, (a, b) => b.compareTo(a));
+      break;
+    case SortBy.followUpCount:
+      break;
+  }
 
-  return tasks;
+  return switch (viewOptions.groupBy) {
+    EntryGroup.emoticons =>
+      groupBy(notices, (Notice notice) => notice.emoticon),
+    _ => {EntryGroup.none: notices}
+  };
 });
 
 Map<Member, List<Task>> _groupByAssignee(List<Task> tasks) {
@@ -90,38 +125,40 @@ Map<Member, List<Task>> _groupByAssignee(List<Task> tasks) {
   return groupedByMember;
 }
 
-bool _filterValidationCondition(Task task, Filter filter) {
+bool _filterValidationCondition(TEntry entry, Filter filter) {
   // Check emoticon filter
   if (filter.emoticon.options.isNotEmpty) {
     final emoticonFilter = filter.emoticon;
     if (emoticonFilter.include &&
-        !emoticonFilter.options.contains(task.emoticon)) {
+        !emoticonFilter.options.contains(entry.emoticon)) {
       return false; // Task emoticon not in include filter
     }
     if (!emoticonFilter.include &&
-        emoticonFilter.options.contains(task.emoticon)) {
+        emoticonFilter.options.contains(entry.emoticon)) {
       return false; // Task emoticon in exclude filter
     }
   }
 
-  // Check tag filter
-  if (filter.tag.options.isNotEmpty) {
-    final tagFilter = filter.tag;
-    if (task.tag == null) {
-      return false; // No tag in task, but filter expects tags
-    }
-    if (tagFilter.include && !tagFilter.options.contains(task.tag)) {
-      return false; // Task tag not in include filter
-    }
-    if (!tagFilter.include && tagFilter.options.contains(task.tag)) {
-      return false; // Task tag in exclude filter
+  if (entry is Task) {
+    // Check tag filter
+    if (filter.tag.options.isNotEmpty) {
+      final tagFilter = filter.tag;
+      if (entry.tag == null) {
+        return false; // No tag in task, but filter expects tags
+      }
+      if (tagFilter.include && !tagFilter.options.contains(entry.tag)) {
+        return false; // Task tag not in include filter
+      }
+      if (!tagFilter.include && tagFilter.options.contains(entry.tag)) {
+        return false; // Task tag in exclude filter
+      }
     }
   }
 
   // Check member filter
   if (filter.member.options.isNotEmpty) {
     final memberFilter = filter.member;
-    final taskMemberIds = task.members.map((m) => m.id).toList();
+    final taskMemberIds = entry.members.map((m) => m.id).toList();
     final filterMemberIds = memberFilter.options.map((m) => m.id).toList();
     if (memberFilter.include && !taskMemberIds.any(filterMemberIds.contains)) {
       return false; // No matching member in include filter
@@ -134,12 +171,12 @@ bool _filterValidationCondition(Task task, Filter filter) {
   return true; // Task satisfies all filter conditions
 }
 
-bool _searchKeywordFilter(Task task, String keyword) {
+bool _searchKeywordFilter(TEntry entry, String keyword) {
   if (keyword.isEmpty) {
     return true;
   }
 
-  return task.searchIndex.contains(keyword.toLowerCase());
+  return entry.searchIndex.contains(keyword.toLowerCase());
 }
 
 final tasksMetricProvider = StateProvider.autoDispose<TasksMetric>((ref) {

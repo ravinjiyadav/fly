@@ -1,1 +1,1 @@
-enum ContentScope { task, notice, taskHistory }
+enum ContentScope { task, notice, closedTask }

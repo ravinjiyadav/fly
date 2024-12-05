@@ -14,6 +14,10 @@ class SearchFilterBar extends ConsumerStatefulWidget {
     super.key,
   }) : scope = ContentScope.notice;
 
+  const SearchFilterBar.closedTask({
+    super.key,
+  }) : scope = ContentScope.closedTask;
+
   final ContentScope scope;
 
   @override
