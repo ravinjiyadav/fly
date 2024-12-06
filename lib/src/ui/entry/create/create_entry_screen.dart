@@ -26,6 +26,7 @@ import 'package:taskit/src/ui/entry/widgets/follow_up/follow_up_condition_picker
 import 'package:taskit/src/ui/entry/widgets/member_picker_sheet.dart';
 import 'package:taskit/src/ui/onboarding/labels_screen.dart';
 import 'package:taskit/src/ui/settings/tag/tag_screen.dart';
+import 'package:taskit/src/ui/timer_screen.dart';
 import 'package:taskit/src/utils/id_generator.dart';
 import 'package:taskit/src/utils/validator/name_validator.dart';
 
@@ -409,6 +410,28 @@ class _CreateEntryScreenState
                           title: const Text('Add Members'),
                           onTap: _showMembersDialog,
                         ),
+
+                        ListTile(
+                          dense: true,
+                          leading: Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .surfaceContainerLow,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                LucideIcons.tag,
+                                size: 20,
+                              )),
+                          title: const Text('Dummy Timer Screen'),
+                          onTap: (){
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => TimerScreen()));
+                          },
+                        ),
+
+
                       ],
                     ),
                   ],
