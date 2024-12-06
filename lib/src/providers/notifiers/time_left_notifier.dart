@@ -28,7 +28,7 @@ class TimeLeftNotifier extends AutoDisposeFamilyNotifier<String, Task> {
       _timer?.cancel();
     });
 
-    return '';
+    return _formatFollowUpTime(arg.dueDate);
   }
 
   void _startFollowUpTimer({
@@ -98,10 +98,14 @@ class TimeLeftNotifier extends AutoDisposeFamilyNotifier<String, Task> {
       // Overdue case
       final overdueMinutes = timeDifference.abs().inMinutes;
       final overdueHours = timeDifference.abs().inHours;
+      final overdueDays = timeDifference.abs().inDays;
+
       if (overdueMinutes < 60) {
         return "$overdueMinutes min overdue";
-      } else {
+      } else if(overdueHours < 24){
         return "$overdueHours hr ${overdueMinutes % 60} min overdue";
+      }else{
+        return "$overdueDays days overdue";
       }
     } else if (timeDifference.inMinutes == 0) {
       // "Now" case

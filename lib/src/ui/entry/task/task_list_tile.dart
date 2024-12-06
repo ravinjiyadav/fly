@@ -9,7 +9,6 @@ import 'package:taskit/src/data/constants/entry_status.dart';
 import 'package:taskit/src/data/constants/task_role.dart';
 import 'package:taskit/src/data/models/task/task.dart';
 import 'package:taskit/src/extensions/date_extensions.dart';
-import 'package:taskit/src/extensions/entry_extensions.dart';
 import 'package:taskit/src/extensions/kt_extensions.dart';
 import 'package:taskit/src/extensions/string_extensions.dart';
 import 'package:taskit/src/localization/store/localization_extension.dart';
@@ -19,6 +18,7 @@ import 'package:taskit/src/widgets/dc_icon.dart';
 import 'package:taskit/src/widgets/dialogs.dart';
 import 'package:taskit/src/widgets/expression_icon.dart';
 import 'package:taskit/src/widgets/time_ago_widget.dart';
+import 'package:taskit/src/widgets/time_left_widget.dart';
 
 class TaskListTile extends ConsumerWidget {
   const TaskListTile({
@@ -138,14 +138,14 @@ class _TrailingView extends StatelessWidget {
               .labelSmall
               ?.copyWith(color: Theme.of(context).colorScheme.secondary),
         ),
-      EntryStatus.open => const Row(
+      EntryStatus.open => Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            DcIcon(AppIcons.followUp),
-            Gap(4),
-            Text('2 hours'),
+            const DcIcon(AppIcons.followUp),
+            const Gap(4),
+            TimeLeftWidget(task: task)
           ],
         ),
       EntryStatus.closed => Text.rich(
