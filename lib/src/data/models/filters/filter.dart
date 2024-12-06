@@ -1,12 +1,12 @@
 import 'package:equatable/equatable.dart';
 import 'package:taskit/src/data/constants/emoticon.dart';
-import 'package:taskit/src/data/models/member/member.dart';
 import 'package:taskit/src/data/models/tag/tag.dart';
+import 'package:taskit/src/data/models/task/entry_member.dart';
 
 class Filter extends Equatable {
   final FilterOption<Emoticon> emoticon;
   final FilterOption<Tag> tag;
-  final FilterOption<Member> member;
+  final FilterOption<EntryMember> member;
 
   const Filter({
     this.emoticon = const FilterOption(),
@@ -17,7 +17,7 @@ class Filter extends Equatable {
   Filter copyWith({
     FilterOption<Emoticon>? emoticon,
     FilterOption<Tag>? tag,
-    FilterOption<Member>? member,
+    FilterOption<EntryMember>? member,
   }) {
     return Filter(
       emoticon: emoticon ?? this.emoticon,

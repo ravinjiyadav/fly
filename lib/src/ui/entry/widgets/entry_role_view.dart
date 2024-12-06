@@ -4,7 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:taskit/src/branding/app_colors.dart';
 import 'package:taskit/src/branding/spacings.dart';
-import 'package:taskit/src/data/constants/member_role.dart';
+import 'package:taskit/src/data/constants/task_role.dart';
 import 'package:taskit/src/utils/recase.dart';
 
 class MemberRoleView extends StatefulWidget {
@@ -15,8 +15,8 @@ class MemberRoleView extends StatefulWidget {
     this.isNotice = false,
   });
 
-  final MemberRole? role;
-  final ValueChanged<MemberRole> onChanged;
+  final TaskRole? role;
+  final ValueChanged<TaskRole> onChanged;
   final bool isNotice;
 
   @override
@@ -24,22 +24,22 @@ class MemberRoleView extends StatefulWidget {
 }
 
 class _MemberRoleViewState extends State<MemberRoleView> {
-  late MemberRole role;
+  late TaskRole role;
 
   @override
   void initState() {
     super.initState();
-    role = widget.role ?? MemberRole.viewer;
+    role = widget.role ?? TaskRole.viewer;
   }
 
   @override
   Widget build(BuildContext context) {
     final style = switch (role) {
-      MemberRole.assignee => Theme.of(context).textTheme.bodyMedium?.copyWith(
+      TaskRole.assignee => Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: Theme.of(context).colorScheme.primary,
             fontWeight: FontWeight.w600,
           ),
-      MemberRole.viewer => Theme.of(context).textTheme.bodyMedium?.copyWith(
+      TaskRole.viewer => Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: Theme.of(context).colorScheme.primary,
           ),
       _ => Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -48,9 +48,9 @@ class _MemberRoleViewState extends State<MemberRoleView> {
     };
 
     final bgColor = switch (role) {
-      MemberRole.assignee =>
+      TaskRole.assignee =>
         Theme.of(context).colorScheme.primaryContainer.lighten(15),
-      MemberRole.viewer => Theme.of(context).colorScheme.surfaceContainer,
+      TaskRole.viewer => Theme.of(context).colorScheme.surfaceContainer,
       _ => AppColors.crimsonRedBg
     };
 
@@ -58,11 +58,11 @@ class _MemberRoleViewState extends State<MemberRoleView> {
       onTap: () {
         setState(() {
           role = switch (role) {
-            MemberRole.assignee => MemberRole.viewer,
-            MemberRole.viewer => MemberRole.reviewer,
-            MemberRole.reviewer =>
-              widget.isNotice ? MemberRole.viewer : MemberRole.assignee,
-            MemberRole.owner => MemberRole.assignee,
+            TaskRole.assignee => TaskRole.viewer,
+            TaskRole.viewer => TaskRole.reviewer,
+            TaskRole.reviewer =>
+              widget.isNotice ? TaskRole.viewer : TaskRole.assignee,
+            TaskRole.owner => TaskRole.assignee,
           };
           widget.onChanged.call(role);
         });

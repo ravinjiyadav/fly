@@ -5,7 +5,7 @@ import '../../constants/entry_status.dart';
 import '../interaction/chat_message.dart';
 import '../member/member.dart';
 import '../tag/tag.dart';
-import 'task_follow_up.dart';
+import 'follow_up_frequency.dart';
 
 class DraftEntry {
   final int id;
@@ -22,7 +22,7 @@ class DraftEntry {
   final EntryType entryType;
 
   // task
-  final TaskFollowUp followUp;
+  final FollowUpFrequency followUp;
   final Tag? tag;
   final int followUpCount;
 
@@ -46,7 +46,7 @@ class DraftEntry {
     this.messages = const [],
     // task
     this.tag,
-    this.followUp = const TaskFollowUp(),
+    this.followUp = const FollowUpFrequency(),
     this.followUpCount = 0,
     // notice
     this.consentRequired = false,

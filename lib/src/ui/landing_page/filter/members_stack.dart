@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:taskit/src/branding/app_colors.dart';
-import 'package:taskit/src/data/models/member/member.dart';
+import 'package:taskit/src/data/models/task/entry_member.dart';
 import 'package:taskit/src/extensions/string_extensions.dart';
 
 class MembersStack extends StatelessWidget {
@@ -12,7 +12,7 @@ class MembersStack extends StatelessWidget {
     this.size = 40,
   });
 
-  final List<Member> members;
+  final List<EntryMember> members;
   final double offset;
   final int limit;
   final double size;
@@ -23,7 +23,7 @@ class MembersStack extends StatelessWidget {
     final len = members.length.clamp(0, limit);
 
     return Transform.translate(
-      offset: Offset(len * offset, 0),
+      offset: Offset((len - 1) * offset, 0),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.end,

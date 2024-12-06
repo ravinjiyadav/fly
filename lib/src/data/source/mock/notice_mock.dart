@@ -3,7 +3,9 @@ import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/data/constants/emoticon.dart';
 import 'package:taskit/src/data/constants/entry_status.dart';
+import 'package:taskit/src/data/constants/task_role.dart';
 import 'package:taskit/src/data/models/member/member.dart';
+import 'package:taskit/src/data/models/task/entry_member.dart';
 import 'package:taskit/src/data/models/task/notice.dart';
 import 'package:taskit/src/providers/notifiers/members_notifier.dart';
 
@@ -106,13 +108,20 @@ class NoticeMock {
     });
   }
 
-  static List<Member> _getRandomMembers(Random random, List<Member> members) {
-    List<Member> taskMembers = [];
+  static List<EntryMember> _getRandomMembers(
+      Random random, List<Member> members) {
+    List<EntryMember> taskMembers = [];
     final memberCount = random.nextInt(members.length) + 1; // At least 1 member
 
     // Randomly select unique members
     final selectedMembers = members.toList()..shuffle(random);
-    final crowd = selectedMembers.take(memberCount).toList();
+    final crowd = selectedMembers.take(memberCount).toList().map((m) {
+      return EntryMember(
+        id: m.id,
+        name: m.name,
+        role: TaskRole.viewer,
+      );
+    }).toList();
 
     taskMembers.addAll(crowd);
 

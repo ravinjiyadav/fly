@@ -1,18 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:taskit/src/data/constants/content_scope.dart';
 import 'package:taskit/src/data/constants/emoticon.dart';
 import 'package:taskit/src/data/constants/entry_group.dart';
-import 'package:taskit/src/data/constants/content_scope.dart';
 import 'package:taskit/src/data/constants/sort_by.dart';
 import 'package:taskit/src/data/constants/sort_order.dart';
 import 'package:taskit/src/data/models/filters/filter.dart';
 import 'package:taskit/src/data/models/filters/view_options.dart';
-import 'package:taskit/src/data/models/member/member.dart';
 import 'package:taskit/src/data/models/tag/tag.dart';
+import 'package:taskit/src/data/models/task/entry_member.dart';
 
-final viewOptionsProvider =
-    NotifierProvider.autoDispose.family<ViewOptionsNotifier, ViewOptions,ContentScope>(ViewOptionsNotifier.new);
+final viewOptionsProvider = NotifierProvider.autoDispose
+    .family<ViewOptionsNotifier, ViewOptions, ContentScope>(
+        ViewOptionsNotifier.new);
 
-class ViewOptionsNotifier extends AutoDisposeFamilyNotifier<ViewOptions,ContentScope> {
+class ViewOptionsNotifier
+    extends AutoDisposeFamilyNotifier<ViewOptions, ContentScope> {
   @override
   ViewOptions build(ContentScope arg) {
     return const ViewOptions();
@@ -70,7 +72,7 @@ class ViewOptionsNotifier extends AutoDisposeFamilyNotifier<ViewOptions,ContentS
     state = state.copyWith(filter: filter);
   }
 
-  void updateMembers(List<Member> members) {
+  void updateMembers(List<EntryMember> members) {
     final filter = state.filter.copyWith(
       member: state.filter.member.copyWith(options: members),
     );
@@ -78,9 +80,9 @@ class ViewOptionsNotifier extends AutoDisposeFamilyNotifier<ViewOptions,ContentS
     state = state.copyWith(filter: filter);
   }
 
-  void updateMember(Member member) {
-    FilterOption<Member> filterOption = state.filter.member;
-    List<Member> list = List.from(filterOption.options);
+  void updateMember(EntryMember member) {
+    FilterOption<EntryMember> filterOption = state.filter.member;
+    List<EntryMember> list = List.from(filterOption.options);
 
     final exists = list.contains(member);
 

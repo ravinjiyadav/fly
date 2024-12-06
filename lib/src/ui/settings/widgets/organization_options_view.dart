@@ -8,10 +8,8 @@ import 'package:taskit/src/branding/widgets/app_list_tile.dart';
 import 'package:taskit/src/branding/widgets/fly_list_divider.dart';
 import 'package:taskit/src/extensions/string_extensions.dart';
 import 'package:taskit/src/providers/notifiers/organizations_notifier.dart';
-import 'package:taskit/src/ui/entry/notice/detail/notice_information_sheet.dart';
 import 'package:taskit/src/ui/onboarding/create_organization_screen.dart';
 import 'package:taskit/src/ui/settings/widgets/profile_bordered_box.dart';
-import 'package:taskit/src/utils/recase.dart';
 import 'package:taskit/src/widgets/dc_icon.dart';
 
 class OrganizationOptionsView extends ConsumerWidget {
@@ -21,6 +19,8 @@ class OrganizationOptionsView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final currentOrg = ref.watch(currentOrganizationProvider);
     final organizations = ref.watch(organizationsProvider);
+
+    final otherOrganizations = organizations.toList()..remove(currentOrg);
 
     return MultiSliver(
       children: [
@@ -51,10 +51,10 @@ class OrganizationOptionsView extends ConsumerWidget {
                   ),
                   const Divider(),
                 ],
-                if (organizations.length > 1) ...[
+                if (otherOrganizations.isNotEmpty) ...[
                   SliverList.separated(
                     itemBuilder: (context, index) {
-                      final org = organizations[index];
+                      final org = otherOrganizations[index];
 
                       return AppListTile(
                         horizontalTitleGap: 16,
@@ -69,7 +69,7 @@ class OrganizationOptionsView extends ConsumerWidget {
                         title: Text(org.name),
                       );
                     },
-                    itemCount: organizations.length,
+                    itemCount: otherOrganizations.length,
                     separatorBuilder: (BuildContext context, int index) {
                       return const FlyListDivider.profile();
                     },
@@ -78,7 +78,7 @@ class OrganizationOptionsView extends ConsumerWidget {
                 SliverList.list(
                   children: [
                     const Gap(16),
-                    ListTile(
+                    AppListTile(
                       dense: true,
                       leading: const DcIcon.filled(AppIcons.createOrg),
                       title: const Text('Create Organization'),
@@ -89,8 +89,9 @@ class OrganizationOptionsView extends ConsumerWidget {
                         }));
                       },
                     ),
-                    const Divider(height: 1, indent: 56),
-                    ListTile(
+
+                    const Divider(indent: 56),
+                    AppListTile(
                       dense: true,
                       leading: Container(
                         padding: const EdgeInsets.all(8),

@@ -1,9 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:taskit/src/data/constants/emoticon.dart';
 import 'package:taskit/src/data/constants/entry_status.dart';
-import 'package:taskit/src/data/constants/member_role.dart';
-import 'package:taskit/src/data/models/member/member.dart';
-import 'package:taskit/src/data/models/tag/tag.dart';
 import 'package:taskit/src/data/models/task/task.dart';
 import 'package:taskit/src/data/source/mock/task_mock.dart';
 import 'package:taskit/src/providers/box_providers.dart';
@@ -28,22 +24,6 @@ class TasksNotifier extends Notifier<List<Task>> {
     final box = ref.read(taskBoxProvider);
 
     List<Task> tasks = [
-      Task(
-        id: 1,
-        title: "Design Home Page",
-        description: "Create a responsive design for the home page.",
-        emoticon: Emoticon.happy,
-        createdDate: DateTime.now().subtract(const Duration(days: 3)),
-        dueDate: DateTime.now().add(const Duration(days: 7)),
-        tag: const Tag(id: 1, label: "Design"),
-        status: EntryStatus.open,
-        members: [
-          const Member(id: 1, name: "Alice", role: MemberRole.owner),
-          const Member(id: 2, name: "Bob", role: MemberRole.assignee),
-        ],
-        haveUnreadEvent: true,
-        followUpCount: 2,
-      ),
       ...TaskMock().generateTasks(ref),
     ];
     return [...tasks, ...box.all()];

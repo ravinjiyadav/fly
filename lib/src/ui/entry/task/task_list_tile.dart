@@ -6,7 +6,7 @@ import 'package:gap/gap.dart';
 import 'package:taskit/src/branding/app_colors.dart';
 import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/data/constants/entry_status.dart';
-import 'package:taskit/src/data/constants/member_role.dart';
+import 'package:taskit/src/data/constants/task_role.dart';
 import 'package:taskit/src/data/models/task/task.dart';
 import 'package:taskit/src/extensions/date_extensions.dart';
 import 'package:taskit/src/extensions/entry_extensions.dart';
@@ -35,7 +35,7 @@ class TaskListTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final assignee =
-        task.members.firstWhereOrNull((e) => e.role == MemberRole.assignee);
+        task.members.firstWhereOrNull((e) => e.role == TaskRole.assignee);
 
     final child = ListTile(
       onTap: onTap,

@@ -4,7 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:gap/gap.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:taskit/src/data/constants/frequency_type.dart';
-import 'package:taskit/src/data/models/task/task_follow_up.dart';
+import 'package:taskit/src/data/models/task/follow_up_frequency.dart';
 import 'package:taskit/src/ui/entry/widgets/follow_up/days_widget.dart';
 import 'package:taskit/src/ui/entry/widgets/follow_up/month_view.dart';
 import 'package:taskit/src/utils/recase.dart';
@@ -16,8 +16,8 @@ class FollowUpConditionPicker extends StatefulWidget {
     required this.followUp,
   });
 
-  final ValueChanged<TaskFollowUp> onFollowUpChanged;
-  final TaskFollowUp followUp;
+  final ValueChanged<FollowUpFrequency> onFollowUpChanged;
+  final FollowUpFrequency followUp;
 
   @override
   State<FollowUpConditionPicker> createState() =>
@@ -60,18 +60,18 @@ class _FollowUpConditionPickerState extends State<FollowUpConditionPicker> {
   @override
   void initState() {
     super.initState();
-    frequency = widget.followUp.frequencyType;
+    frequency = widget.followUp.type;
 
-    if (widget.followUp.frequencyType
+    if (widget.followUp.type
         case FrequencyType.hour || FrequencyType.day) {
-      selectedHour = widget.followUp.everyDuration;
+      selectedHour = widget.followUp.interval;
     }
 
-    if (widget.followUp.frequencyType == FrequencyType.week) {
+    if (widget.followUp.type == FrequencyType.week) {
       selectedWeekDays = widget.followUp.weekDays.toSet();
     }
 
-    if (widget.followUp.frequencyType == FrequencyType.month) {
+    if (widget.followUp.type == FrequencyType.month) {
       selectedDates = widget.followUp.dates.toSet();
     }
 
@@ -201,9 +201,9 @@ class _FollowUpConditionPickerState extends State<FollowUpConditionPicker> {
   }
 
   void _createFollowUp() {
-    widget.onFollowUpChanged.call(TaskFollowUp(
-      frequencyType: frequency,
-      everyDuration: selectedHour,
+    widget.onFollowUpChanged.call(FollowUpFrequency(
+      type: frequency,
+      interval: selectedHour,
       weekDays: selectedWeekDays.toList(),
       dates: selectedDates.toList(),
     ));

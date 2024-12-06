@@ -1,21 +1,22 @@
 import 'package:equatable/equatable.dart';
 import 'package:taskit/src/data/constants/emoticon.dart';
 import 'package:taskit/src/data/models/task/entry.dart';
+import 'package:taskit/src/data/models/task/entry_member.dart';
 
 import '../../constants/entry_status.dart';
 import '../member/member.dart';
 import '../tag/tag.dart';
-import 'task_follow_up.dart';
+import 'follow_up_frequency.dart';
 
 class Task extends TEntry with EquatableMixin {
-  final TaskFollowUp followUp;
+  final FollowUpFrequency followUp;
   final Tag? tag;
   final int followUpCount;
   final DateTime? reOpenedOn;
 
   const Task({
     this.tag,
-    this.followUp = const TaskFollowUp(),
+    this.followUp = const FollowUpFrequency(),
     this.followUpCount = 0,
     required super.id,
     required super.title,
@@ -32,7 +33,7 @@ class Task extends TEntry with EquatableMixin {
   });
 
   Task copyWith({
-    TaskFollowUp? followUp,
+    FollowUpFrequency? followUp,
     Tag? tag,
     int? followUpCount,
     int? id,
@@ -43,7 +44,7 @@ class Task extends TEntry with EquatableMixin {
     DateTime? dueDate,
     DateTime? closedOn,
     DateTime? reOpenedOn,
-    List<Member>? members,
+    List<EntryMember>? members,
     EntryStatus? status,
     bool? haveUnreadEvent,
     String? searchIndex,

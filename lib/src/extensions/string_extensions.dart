@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:taskit/src/data/constants/emoticon.dart';
 import 'package:taskit/src/data/constants/entry_status.dart';
 import 'package:taskit/src/data/constants/frequency_type.dart';
-import 'package:taskit/src/data/constants/member_role.dart';
+import 'package:taskit/src/data/constants/task_role.dart';
 
 extension StringExtensions on String {
   Color? parseColor() {
@@ -39,10 +39,10 @@ extension StringExtensions on String {
     );
   }
 
-  MemberRole toMemberRole() {
-    return MemberRole.values.firstWhere(
+  TaskRole toMemberRole() {
+    return TaskRole.values.firstWhere(
       (e) => e.name == this,
-      orElse: () => MemberRole.viewer,
+      orElse: () => TaskRole.viewer,
     );
   }
 }

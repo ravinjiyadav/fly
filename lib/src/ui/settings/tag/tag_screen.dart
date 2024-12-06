@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:taskit/src/branding/widgets/app_list_tile.dart';
 import 'package:taskit/src/branding/widgets/sheet_appbar.dart';
 import 'package:taskit/src/data/models/tag/tag.dart';
+import 'package:taskit/src/extensions/string_extensions.dart';
 import 'package:taskit/src/localization/store/localization_extension.dart';
 import 'package:taskit/src/localization/store/string_key.dart';
 import 'package:taskit/src/providers/notifiers/tags_notifier.dart';
@@ -18,41 +20,45 @@ class TagScreen extends ConsumerWidget {
       appBar: SheetAppbar(
         title: StringKey.titleTags.tr(),
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: ElevatedButton.icon(
-              onPressed: () {
-                showAddEditDialog(context, tagsNotifier, false, 0);
-              },
-              icon: const Icon(Icons.add),
-              label: const Text("Create New Tag"),
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Center(
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    showAddEditDialog(context, tagsNotifier, false, 0);
+                  },
+                  icon: const Icon(Icons.add),
+                  label: const Text("Add New Tag"),
+                ),
+              ),
             ),
           ),
-          Expanded(
-            child: ListView.builder(
+          SliverPadding(
+            padding: const EdgeInsets.all(8.0),
+            sliver: SliverList.builder(
               itemCount: tags.length,
               itemBuilder: (context, index) {
-                return Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                  child: Row(
+                final tag = tags[index];
+
+                return AppListTile(
+                  dense: false,
+                  leading: Container(
+                    width: 20,
+                    height: 20,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: tag.color.parseColor(),
+                    ),
+                  ),
+                  title: Text(
+                    tags[index].label,
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Container(
-                        width: 20,
-                        height: 20,
-                        color: Colors.red,
-                      ),
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      Expanded(
-                        child: Text(
-                          tags[index].label,
-                        ),
-                      ),
                       IconButton(
                         icon: const Icon(Icons.delete, size: 25),
                         onPressed: () {

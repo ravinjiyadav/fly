@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/data/constants/emoticon.dart';
 import 'package:taskit/src/data/constants/entry_group.dart';
+import 'package:taskit/src/data/models/member/member.dart';
+import 'package:taskit/src/data/models/task/entry_member.dart';
 
 extension EmoticonsExtensions on Emoticon {
   String toEmoji() {
@@ -33,5 +35,11 @@ extension EntryGroupX on EntryGroup {
       EntryGroup.assignee => AppIcons.assignee,
       _ => AppIcons.none,
     };
+  }
+}
+
+extension MemberX on Member {
+  EntryMember toEntryMember() {
+    return EntryMember(id: id, name: name);
   }
 }

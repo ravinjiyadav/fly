@@ -10,7 +10,8 @@ import 'package:taskit/src/branding/widgets/fly_switch.dart';
 import 'package:taskit/src/data/constants/entry_status.dart';
 import 'package:taskit/src/data/models/tag/tag.dart';
 import 'package:taskit/src/data/models/task/entry.dart';
-import 'package:taskit/src/data/models/task/task_follow_up.dart';
+import 'package:taskit/src/data/models/task/entry_member.dart';
+import 'package:taskit/src/data/models/task/follow_up_frequency.dart';
 import 'package:taskit/src/data/requests/entry/create_notice_request.dart';
 import 'package:taskit/src/data/requests/entry/create_task_request.dart';
 import 'package:taskit/src/data/requests/entry/entry_member_request.dart';
@@ -26,14 +27,13 @@ import 'package:taskit/src/ui/entry/widgets/follow_up/follow_up_condition_picker
 import 'package:taskit/src/ui/entry/widgets/member_picker_sheet.dart';
 import 'package:taskit/src/ui/settings/tag/tag_view.dart';
 import 'package:taskit/src/ui/settings/tag/tags_picker_sheet.dart';
-import 'package:taskit/src/ui/timer_screen.dart';
 import 'package:taskit/src/utils/id_generator.dart';
 import 'package:taskit/src/utils/validator/name_validator.dart';
 
 import '../../../branding/app_icons.dart';
 import '../../../branding/widgets/emoticon_picker.dart';
 import '../../../data/constants/emoticon.dart';
-import '../../../data/constants/member_role.dart';
+import '../../../data/constants/task_role.dart';
 import '../../../data/models/member/member.dart';
 import '../../../data/models/task/notice.dart';
 import '../../../data/models/task/task.dart';
@@ -55,13 +55,13 @@ class CreateEntryScreen extends ConsumerStatefulWidget {
 class _CreateEntryScreenState
     extends BaseConsumerState<CreateEntryScreen, CreateEntryScreenVm> {
   final _formKey = GlobalKey<FormState>();
-  List<Member> members = [];
+  List<EntryMember> members = [];
   DateTime dueDate = DateTime.now();
   bool isNotice = false;
   bool showToggleOption = true;
   bool consentNeeded = false;
   bool mandatoryAcceptance = false;
-  TaskFollowUp taskFollowUp = const TaskFollowUp();
+  FollowUpFrequency taskFollowUp = const FollowUpFrequency();
   Emoticon? emoticon;
   late TextEditingController titleController;
   late TextEditingController descriptionController;
@@ -187,7 +187,7 @@ class _CreateEntryScreenState
                 child: Column(
                   children: [
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: TextFormField(
                         controller: titleController,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
@@ -269,7 +269,7 @@ class _CreateEntryScreenState
                         if (!isNotice) ...[
                           FollowUpConditionPicker(
                             followUp: taskFollowUp,
-                            onFollowUpChanged: (TaskFollowUp changed) {
+                            onFollowUpChanged: (FollowUpFrequency changed) {
                               setState(() {
                                 taskFollowUp = changed;
                               });
@@ -412,28 +412,6 @@ class _CreateEntryScreenState
                           title: const Text('Add Members'),
                           onTap: _showMembersDialog,
                         ),
-                        ListTile(
-                          dense: true,
-                          leading: Container(
-                              padding: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .surfaceContainerLow,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(
-                                LucideIcons.tag,
-                                size: 20,
-                              )),
-                          title: const Text('Dummy Timer Screen'),
-                          onTap: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => TimerScreen()));
-                          },
-                        ),
                       ],
                     ),
                   ],
@@ -478,7 +456,7 @@ class _CreateEntryScreenState
                     trailing: MemberRoleView(
                       role: member.role,
                       isNotice: isNotice,
-                      onChanged: (MemberRole changed) {
+                      onChanged: (TaskRole changed) {
                         setState(() {
                           members.removeAt(index);
                           members.insert(index, member.copyWith(role: changed));
@@ -543,7 +521,7 @@ class _CreateEntryScreenState
     });
   }
 
-  void _removeMember(Member member) {
+  void _removeMember(EntryMember member) {
     setState(() {
       members.remove(member);
     });
@@ -551,9 +529,9 @@ class _CreateEntryScreenState
 
   void _changeMemberRoles() {
     setState(() {
-      List<Member> list = [];
+      List<EntryMember> list = [];
       for (final m in members) {
-        list.add(m.copyWith(role: MemberRole.viewer));
+        list.add(m.copyWith(role: TaskRole.viewer));
       }
       members = list;
     });
@@ -581,7 +559,7 @@ class _CreateEntryScreenState
       context: context,
       builder: (context) {
         return MemberPickerSheet(
-          onSelected: (List<Member> members) {
+          onSelected: (List<EntryMember> members) {
             setState(() {
               this.members = members;
             });
@@ -724,8 +702,8 @@ class _CreateEntryScreenState
           dueDate: dueDate,
           tagId: tag?.id,
           followUp: FollowUpConditionRequest(
-            frequencyType: taskFollowUp.frequencyType.name,
-            everyDuration: taskFollowUp.everyDuration,
+            frequencyType: taskFollowUp.type.name,
+            everyDuration: taskFollowUp.interval,
             weekDays: taskFollowUp.weekDays,
             dates: taskFollowUp.dates,
           ),

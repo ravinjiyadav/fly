@@ -32,8 +32,8 @@ class AppListTile extends StatelessWidget {
       dense: dense,
       shape: shape,
       tileColor: tileColor,
-      horizontalTitleGap: horizontalTitleGap ?? 8,
-      visualDensity: const VisualDensity(horizontal: 0, vertical: -2),
+      horizontalTitleGap: horizontalTitleGap ?? 12,
+      visualDensity: const VisualDensity(horizontal: 0, vertical: -1),
       contentPadding:
           contentPadding ?? const EdgeInsets.only(left: 8, right: 8),
       leading: leading,

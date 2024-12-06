@@ -17,6 +17,7 @@ class LanguageSelector extends ConsumerWidget {
 
     return MenuAnchor(
       consumeOutsideTap: true,
+      alignmentOffset: Offset(MediaQuery.sizeOf(context).width -100,0),
       menuChildren: [
         for (final entry in appSetting.languages.entries)
           MenuItemButton(

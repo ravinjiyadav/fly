@@ -191,74 +191,70 @@ class _WhatsAppChatBoxState extends State<WhatsAppChatBox>
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return BottomAppBar(
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-            color: Colors.black12,
-            child: Row(
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.add),
-                  onPressed: _toggleAttachmentMenu,
-                ),
-                Expanded(
-                  child: TextField(
-                    controller: _controller,
-                    decoration: InputDecoration(
-                      isDense: true,
-                      hintText: "Type a message...",
-                      filled: true,
-                      fillColor: Colors.grey[200],
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(30),
-                        borderSide: BorderSide.none,
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(30),
-                        borderSide: BorderSide.none,
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(30),
-                        borderSide: const BorderSide(
-                          color: Colors.blue,
-                          width: 2.0,
-                        ),
+          Row(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.add),
+                onPressed: _toggleAttachmentMenu,
+              ),
+              Expanded(
+                child: TextField(
+                  controller: _controller,
+                  decoration: InputDecoration(
+                    isDense: true,
+                    hintText: "Type a message...",
+                    filled: true,
+                    fillColor: Colors.grey[300],
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(30),
+                      borderSide: BorderSide.none,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(30),
+                      borderSide: BorderSide.none,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(30),
+                      borderSide: const BorderSide(
+                        color: Colors.blue,
+                        width: 2.0,
                       ),
                     ),
-                    textInputAction: TextInputAction.send,
-                    onTap: () {
-                      _isAttachmentMenuVisible = false;
-                      setState(() {});
-                    },
-                    onSubmitted: (_) =>
-                        _isSendButtonEnabled ? _sendMessage() : null,
                   ),
+                  textInputAction: TextInputAction.send,
+                  onTap: () {
+                    _isAttachmentMenuVisible = false;
+                    setState(() {});
+                  },
+                  onSubmitted: (_) =>
+                      _isSendButtonEnabled ? _sendMessage() : null,
                 ),
-                if (!_isSendButtonEnabled)
-                  IconButton(
-                    icon: const Icon(
-                      Icons.camera_alt,
-                      color: Colors.grey,
-                    ),
-                    onPressed: () {
-                      _pickImageFromCamera();
-                    },
-                  ),
+              ),
+              if (!_isSendButtonEnabled)
                 IconButton(
-                  icon: Icon(
-                    _isSendButtonEnabled ? Icons.send : Icons.mic,
-                    color: _isSendButtonEnabled ? Colors.blue : Colors.grey,
+                  icon: const Icon(
+                    Icons.camera_alt,
                   ),
-                  onPressed: _isSendButtonEnabled ? _sendMessage : () {},
+                  onPressed: () {
+                    _pickImageFromCamera();
+                  },
                 ),
-              ],
-            ),
+              IconButton(
+                icon: Icon(
+                  _isSendButtonEnabled ? Icons.send : Icons.mic,
+                  color: _isSendButtonEnabled ? Colors.blue : null,
+                ),
+                onPressed: _isSendButtonEnabled ? _sendMessage : () {},
+              ),
+            ],
           ),
           if (_isAttachmentMenuVisible) _buildAttachmentMenu(),
         ],
-      )
-    ;
+      ),
+    );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gap/gap.dart';
 import 'package:taskit/src/branding/app_colors.dart';
 import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/branding/widgets/app_list_tile.dart';
@@ -31,11 +32,20 @@ class ThemeToggle extends ConsumerWidget {
         StringKey.titleTheme.tr(),
         style: Theme.of(context).textTheme.bodyMedium,
       ),
-      trailing: DcIcon(
-        isDarkMode ? AppIcons.sun : AppIcons.moon,
-        color: isDarkMode
-            ? AppColors.yellow
-            : Theme.of(context).colorScheme.onSurface,
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          DcIcon(
+            isDarkMode ? AppIcons.moon : AppIcons.sun,
+            color: isDarkMode
+                ? AppColors.yellow
+                : Theme.of(context).colorScheme.onSurface,
+          ),
+          const Gap(8),
+          Text(isDarkMode ? 'Dark' : 'Light'),
+          const Gap(8),
+          const DcIcon(AppIcons.upDownChevron,size: 16),
+        ],
       ),
       onTap: () {
         ref

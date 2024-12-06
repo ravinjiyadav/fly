@@ -1,22 +1,22 @@
 import 'package:equatable/equatable.dart';
 
-import '../../constants/member_role.dart';
+import '../../constants/task_role.dart';
 
 class Member extends Equatable {
   final int id;
   final String name;
-  final MemberRole role;
+  final TaskRole role;
 
   const Member({
     required this.id,
     required this.name,
-    this.role = MemberRole.viewer,
+    this.role = TaskRole.viewer,
   });
 
   Member copyWith({
     int? id,
     String? name,
-    MemberRole? role,
+    TaskRole? role,
   }) {
     return Member(
       id: id ?? this.id,

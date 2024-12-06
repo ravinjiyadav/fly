@@ -1,6 +1,7 @@
+import 'package:taskit/src/data/models/task/entry_member.dart';
+
 import '../../constants/emoticon.dart';
 import '../../constants/entry_status.dart';
-import '../member/member.dart';
 
 abstract class TEntry {
   final int id;
@@ -10,7 +11,7 @@ abstract class TEntry {
   final DateTime createdDate;
   final DateTime dueDate;
   final DateTime? closedOn;
-  final List<Member> members;
+  final List<EntryMember> members;
   final EntryStatus status;
   final bool haveUnreadEvent;
   final String searchIndex;

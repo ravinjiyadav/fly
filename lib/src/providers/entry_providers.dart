@@ -3,11 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/data/constants/content_scope.dart';
 import 'package:taskit/src/data/constants/entry_group.dart';
 import 'package:taskit/src/data/constants/entry_status.dart';
-import 'package:taskit/src/data/constants/member_role.dart';
 import 'package:taskit/src/data/constants/sort_by.dart';
 import 'package:taskit/src/data/constants/sort_order.dart';
-import 'package:taskit/src/data/models/member/member.dart';
+import 'package:taskit/src/data/constants/task_role.dart';
 import 'package:taskit/src/data/models/task/entry.dart';
+import 'package:taskit/src/data/models/task/entry_member.dart';
 import 'package:taskit/src/logger/dc_logger.dart';
 import 'package:taskit/src/providers/notifiers/notices_notifier.dart';
 import 'package:taskit/src/providers/notifiers/search_keyword_notifier.dart';
@@ -111,12 +111,12 @@ final groupedNoticesProvider =
   };
 });
 
-Map<Member, List<Task>> _groupByAssignee(List<Task> tasks) {
-  Map<Member, List<Task>> groupedByMember = {};
+Map<EntryMember, List<Task>> _groupByAssignee(List<Task> tasks) {
+  Map<EntryMember, List<Task>> groupedByMember = {};
 
   for (var task in tasks) {
     for (var member in task.members) {
-      if (member.role == MemberRole.assignee) {
+      if (member.role == TaskRole.assignee) {
         groupedByMember.putIfAbsent(member, () => []).add(task);
       }
     }

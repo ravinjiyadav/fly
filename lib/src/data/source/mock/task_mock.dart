@@ -3,8 +3,9 @@ import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taskit/src/data/constants/emoticon.dart';
 import 'package:taskit/src/data/constants/entry_status.dart';
-import 'package:taskit/src/data/constants/member_role.dart';
+import 'package:taskit/src/data/constants/task_role.dart';
 import 'package:taskit/src/data/models/member/member.dart';
+import 'package:taskit/src/data/models/task/entry_member.dart';
 import 'package:taskit/src/data/models/task/task.dart';
 import 'package:taskit/src/providers/notifiers/members_notifier.dart';
 import 'package:taskit/src/providers/notifiers/tags_notifier.dart';
@@ -158,12 +159,18 @@ class TaskMock {
         (DateTime.now().millisecondsSinceEpoch + 5) % emoticons.length];
   }
 
-  List<Member> _getRandomMembers(Random random, List<Member> members) {
-    List<Member> taskMembers = [];
+  List<EntryMember> _getRandomMembers(Random random, List<Member> members) {
+    List<EntryMember> taskMembers = [];
     final assignee =
         members[(DateTime.now().millisecondsSinceEpoch + 5) % members.length];
 
-    taskMembers.add(assignee.copyWith(role: MemberRole.assignee));
+    taskMembers.add(
+      EntryMember(
+        id: assignee.id,
+        name: assignee.name,
+        role: TaskRole.assignee,
+      ),
+    );
 
     final crowd = members.toList()
       ..remove(assignee)
@@ -172,7 +179,11 @@ class TaskMock {
     final count = random.nextInt(crowd.length) + 1;
 
     for (int i = 0; i < count; i++) {
-      taskMembers.add(crowd[i]);
+      taskMembers.add(EntryMember(
+        id: crowd[i].id,
+        name: crowd[i].name,
+        role: TaskRole.viewer,
+      ));
     }
 
     return taskMembers.toSet().toList();

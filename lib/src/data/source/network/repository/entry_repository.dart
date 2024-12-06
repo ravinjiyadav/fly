@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:taskit/src/data/models/member/member.dart';
+import 'package:taskit/src/data/models/task/entry_member.dart';
+import 'package:taskit/src/data/models/task/follow_up_frequency.dart';
 import 'package:taskit/src/data/models/task/notice.dart';
 import 'package:taskit/src/data/models/task/task.dart';
-import 'package:taskit/src/data/models/task/task_follow_up.dart';
 import 'package:taskit/src/data/requests/entry/create_notice_request.dart';
 import 'package:taskit/src/data/requests/entry/create_task_request.dart';
 import 'package:taskit/src/data/source/network/api/entry_api.dart';
@@ -30,11 +30,11 @@ class EntryRepository implements EntryApi {
   @override
   Future<void> createNotice({required CreateNoticeRequest request}) {
     final membersNotifier = ref.read(membersProvider.notifier);
-    List<Member> members = [];
+    List<EntryMember> members = [];
 
     for (final member in request.members) {
       final name = membersNotifier.memberName(member.id);
-      members.add(Member(
+      members.add(EntryMember(
         id: member.id,
         name: name,
         role: member.role.toMemberRole(),
@@ -62,15 +62,15 @@ class EntryRepository implements EntryApi {
 
   @override
   Future<void> createTask({required CreateTaskRequest request}) {
-    final followUp = TaskFollowUp(
-        frequencyType: request.followUp!.frequencyType.toFrequencyType());
+    final followUp = FollowUpFrequency(
+        type: request.followUp!.frequencyType.toFrequencyType());
 
     final membersNotifier = ref.read(membersProvider.notifier);
-    List<Member> members = [];
+    List<EntryMember> members = [];
 
     for (final member in request.members) {
       final name = membersNotifier.memberName(member.id);
-      members.add(Member(
+      members.add(EntryMember(
         id: member.id,
         name: name,
         role: member.role.toMemberRole(),

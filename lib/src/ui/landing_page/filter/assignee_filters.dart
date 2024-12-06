@@ -5,7 +5,8 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/branding/widgets/app_list_tile.dart';
 import 'package:taskit/src/data/constants/content_scope.dart';
-import 'package:taskit/src/data/models/member/member.dart';
+import 'package:taskit/src/data/models/task/entry_member.dart';
+import 'package:taskit/src/extensions/entry_extensions.dart';
 import 'package:taskit/src/providers/notifiers/members_notifier.dart';
 import 'package:taskit/src/providers/notifiers/view_options_notifier.dart';
 import 'package:taskit/src/ui/entry/widgets/member_picker_sheet.dart';
@@ -89,7 +90,7 @@ class AssigneeFilters extends ConsumerWidget {
                   onSelected: (bool flag) {
                     ref
                         .read(viewOptionsProvider(scope).notifier)
-                        .updateMember(member);
+                        .updateMember(member.toEntryMember());
                   },
                 );
               },
@@ -103,14 +104,14 @@ class AssigneeFilters extends ConsumerWidget {
   Future<void> _showMembersSheet(
     BuildContext context,
     WidgetRef ref,
-    List<Member> selected,
+    List<EntryMember> selected,
   ) async {
     showCupertinoModalBottomSheet(
       context: context,
       builder: (context) {
         return MemberPickerSheet(
           selected: selected,
-          onSelected: (List<Member> members) {
+          onSelected: (List<EntryMember> members) {
             ref
                 .read(viewOptionsProvider(scope).notifier)
                 .updateMembers(members);
