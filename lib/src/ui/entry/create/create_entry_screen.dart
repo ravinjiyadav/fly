@@ -24,8 +24,8 @@ import 'package:taskit/src/ui/base_consumer_state.dart';
 import 'package:taskit/src/ui/entry/widgets/entry_role_view.dart';
 import 'package:taskit/src/ui/entry/widgets/follow_up/follow_up_condition_picker.dart';
 import 'package:taskit/src/ui/entry/widgets/member_picker_sheet.dart';
-import 'package:taskit/src/ui/onboarding/labels_screen.dart';
-import 'package:taskit/src/ui/settings/tag/tag_screen.dart';
+import 'package:taskit/src/ui/settings/tag/tag_view.dart';
+import 'package:taskit/src/ui/settings/tag/tags_picker_sheet.dart';
 import 'package:taskit/src/ui/timer_screen.dart';
 import 'package:taskit/src/utils/id_generator.dart';
 import 'package:taskit/src/utils/validator/name_validator.dart';
@@ -289,7 +289,9 @@ class _CreateEntryScreenState
                                   LucideIcons.tag,
                                   size: 20,
                                 )),
-                            title: const Text('Add Tag'),
+                            title: tag == null
+                                ? const Text('Add Tag')
+                                : TagView(tag: tag!),
                             onTap: _showTagDialog,
                           ),
                         ],
@@ -410,7 +412,6 @@ class _CreateEntryScreenState
                           title: const Text('Add Members'),
                           onTap: _showMembersDialog,
                         ),
-
                         ListTile(
                           dense: true,
                           leading: Container(
@@ -426,12 +427,13 @@ class _CreateEntryScreenState
                                 size: 20,
                               )),
                           title: const Text('Dummy Timer Screen'),
-                          onTap: (){
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => TimerScreen()));
+                          onTap: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => TimerScreen()));
                           },
                         ),
-
-
                       ],
                     ),
                   ],
@@ -590,10 +592,13 @@ class _CreateEntryScreenState
   }
 
   Future<void> _showTagDialog() async {
-    showCupertinoModalBottomSheet(
-      context: context,
-      builder: (context) {
-        return  TagScreen();
+    await TagsPicker.showAsDialog(
+      context,
+      selected: tag,
+      onSelected: (Tag selection) {
+        setState(() {
+          tag = selection;
+        });
       },
     );
   }

@@ -11,12 +11,12 @@ class TagsNotifier extends Notifier<List<Tag>> {
   List<Tag> build() {
     final box = ref.read(tagBoxProvider);
 
-    final tags = [
-      Tag(id: 1, label: "UI/UX"),
-      Tag(id: 2, label: "Backend"),
-      Tag(id: 3, label: "Frontend"),
-      Tag(id: 4, label: "Testing"),
-      Tag(id: 5, label: "Research"),
+    const tags = [
+      Tag(id: 1, label: "UI/UX", color: '#b00300'),
+      Tag(id: 2, label: "Backend", color: '#35643b'),
+      Tag(id: 3, label: "Frontend", color: '#136f63'),
+      Tag(id: 4, label: "Testing", color: '#525c73'),
+      Tag(id: 5, label: "Research", color: '#FDB813'),
     ];
 
     return [

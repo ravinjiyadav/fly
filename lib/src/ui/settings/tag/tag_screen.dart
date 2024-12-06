@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:taskit/src/branding/widgets/sheet_appbar.dart';
 import 'package:taskit/src/data/models/tag/tag.dart';
+import 'package:taskit/src/localization/store/localization_extension.dart';
+import 'package:taskit/src/localization/store/string_key.dart';
 import 'package:taskit/src/providers/notifiers/tags_notifier.dart';
 
 class TagScreen extends ConsumerWidget {
@@ -12,8 +15,8 @@ class TagScreen extends ConsumerWidget {
     final tagsNotifier = ref.read(tagsProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Tag screen"),
+      appBar: SheetAppbar(
+        title: StringKey.titleTags.tr(),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
