@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:taskit/src/data/constants/emoticon.dart';
+import 'package:taskit/src/extensions/entry_extensions.dart';
 
 class ExpressionIcon extends StatelessWidget {
   final Color? bgColor;
-  final String emoji;
+  final Emoticon emoji;
   final String initial;
   final double size;
   final int followUpCount;
@@ -38,8 +40,10 @@ class ExpressionIcon extends StatelessWidget {
                 border: bgColor != null ? Border.all(color: bgColor!) : null,
               ),
               alignment: Alignment.center,
+              // child: DcIcon(emoji.toIcon(),size: 24),
               child: Text(
-                emoji,style: TextStyle(fontSize: size * 0.7,height: 1),
+                emoji.toEmoji(),
+                style: TextStyle(fontSize: size * 0.7, height: 1),
               ),
             ),
             if (initial.isNotEmpty)
@@ -47,7 +51,9 @@ class ExpressionIcon extends StatelessWidget {
                 left: -2,
                 top: -2,
                 child: Container(
-                  padding: const EdgeInsets.all(3),
+                  width: 16,
+                  height: 16,
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: bgColor ?? Theme.of(context).colorScheme.secondary,
@@ -95,7 +101,6 @@ class ExpressionIcon extends StatelessWidget {
     );
   }
 }
-
 
 class EmojiPainter extends CustomPainter {
   final String emoji;

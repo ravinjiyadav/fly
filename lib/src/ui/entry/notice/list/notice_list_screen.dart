@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sticky_header/flutter_sticky_header.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taskit/src/branding/widgets/fly_list_divider.dart';
 import 'package:taskit/src/data/constants/entry_group.dart';
@@ -52,7 +53,8 @@ class _NoticeListScreenState
                   sliver: _NoticeSliverList(notices: entries[index].value),
                 );
               },
-            )
+            ),
+          const SliverGap(kToolbarHeight),
         ],
       ),
     );

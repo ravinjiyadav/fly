@@ -43,7 +43,7 @@ class TaskListTile extends ConsumerWidget {
       leading: ExpressionIcon(
         bgColor:
             task.tag?.color.toColor ?? Theme.of(context).colorScheme.secondary,
-        emoji: task.emoticon.toEmoji(),
+        emoji: task.emoticon,
         initial: assignee?.name.initials() ?? '',
         followUpCount: task.followUpCount,
         size: 48,

@@ -24,7 +24,7 @@ class NoticeListTile extends StatelessWidget {
       contentPadding: const EdgeInsets.symmetric(horizontal: 12),
       leading: ExpressionIcon(
         bgColor: Colors.white,
-        emoji: notice.emoticon.toEmoji(),
+        emoji: notice.emoticon,
         initial: '',
         followUpCount: 0,
         size: 48,

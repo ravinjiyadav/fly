@@ -87,6 +87,7 @@ class _LandingPageScreenState extends ConsumerState<LandingPageScreen> {
               ),
             ),
             const TaskListView(),
+            const SliverGap(kToolbarHeight),
           ],
         ),
       ),

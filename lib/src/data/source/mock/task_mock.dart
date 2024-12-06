@@ -21,7 +21,7 @@ class TaskMock {
       final taskDescription = _getRandomTaskDescription();
       final taskTag = tags[random.nextInt(tags.length)];
       final taskStatus = _getRandomStatus(random);
-      final followUpCount = (index % 5) + 1;
+      final followUpCount = random.nextInt(8);
       final emoticon = _getRandomEmoticon();
       final createdDate = DateTime.now().subtract(Duration(days: index * 2));
       final dueDate = createdDate.add(
