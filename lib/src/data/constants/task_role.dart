@@ -1,1 +1,1 @@
-enum TaskRole { owner, assignee, viewer, reviewer }
+enum TaskRole { owner, assignee,  viewer, reviewer }

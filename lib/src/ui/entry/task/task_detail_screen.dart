@@ -6,6 +6,7 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:taskit/src/branding/app_icons.dart';
 import 'package:taskit/src/data/models/task/task.dart';
 import 'package:taskit/src/extensions/entry_extensions.dart';
+import 'package:taskit/src/providers/notifiers/chat_notifier.dart';
 import 'package:taskit/src/providers/notifiers/tasks_notifier.dart';
 import 'package:taskit/src/router/route_paths.dart';
 import 'package:taskit/src/ui/chat/chat_list_view.dart';
@@ -26,6 +27,9 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final task = ref.watch(taskProvider(widget.task.id));
+
+    final chats = ref.watch(chatProvider);
+    final chatsNotifier = ref.read(chatProvider.notifier);
 
     if (task == null) {
       return const Scaffold(
@@ -82,25 +86,28 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
         ],
       ),
       body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            const SliverGap(12),
-            SliverToBoxAdapter(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 16),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceContainer),
-                child: Text(task.description),
-              ),
-            ),
-            const SliverGap(16),
-            ChatListView(entryId: task.id),
+        child: Column(
+          children: [
+            // const SliverGap(12),
+            //  SliverToBoxAdapter(
+            //    child: Container(
+            //      margin: const EdgeInsets.symmetric(horizontal: 16),
+            //      padding:
+            //          const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            //      decoration: BoxDecoration(
+            //          color: Theme.of(context).colorScheme.surfaceContainer),
+            //      child: Text(task.description),
+            //    ),
+            //  ),
+            //  const SliverGap(16),//
+
+            Expanded(child: ChatListView(entryId: task.id, chats: chats)),
+
+            WhatsAppChatBox(chatsNotifier),
           ],
         ),
       ),
-      bottomNavigationBar: const WhatsAppChatBox(),
+      // bottomNavigationBar: const WhatsAppChatBox(),
     );
   }
 }

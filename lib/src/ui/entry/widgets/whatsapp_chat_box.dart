@@ -1,8 +1,15 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:taskit/src/data/models/interaction/chat_message.dart';
+import 'package:taskit/src/logger/dc_logger.dart';
+import 'package:taskit/src/providers/notifiers/chat_notifier.dart';
 
 class WhatsAppChatBox extends StatefulWidget {
-  const WhatsAppChatBox({super.key});
+  final ChatNotifier chatsNotifier;
+
+  const WhatsAppChatBox(this.chatsNotifier);
 
   @override
   State<WhatsAppChatBox> createState() => _WhatsAppChatBoxState();
@@ -40,10 +47,15 @@ class _WhatsAppChatBoxState extends State<WhatsAppChatBox>
     });
   }
 
-  void _sendMessage() {
+  void _sendMessage(ChatNotifier chatsNotifier) {
     final message = _controller.text.trim();
     if (message.isNotEmpty) {
-      print('Sending message: $message');
+      logD('Sending message: $message');
+
+      chatsNotifier.addChat(
+        ChatMessage(
+            id: 1, text: message, createdAt: DateTime.now(), author: true),
+      );
       _controller.clear();
     }
   }
@@ -63,14 +75,61 @@ class _WhatsAppChatBoxState extends State<WhatsAppChatBox>
   Future<void> _pickImageFromCamera() async {
     final XFile? image = await _picker.pickImage(source: ImageSource.camera);
     if (image != null) {
-      print('Image selected from camera: ${image.path}');
+      logD('Image selected from camera: ${image.path}');
+
+      widget.chatsNotifier.addChat(ChatMessage(
+          id: 1,
+          text: "",
+          createdAt: DateTime.now(),
+          author: false,
+          imageUrl: image.path));
     }
   }
 
   Future<void> _pickImageFromGallery() async {
     final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+
     if (image != null) {
-      print('Image selected from gallery: ${image.path}');
+      logD('Image selected from galleryyy: ${image.path}');
+
+      widget.chatsNotifier.addChat(ChatMessage(
+          id: 1,
+          text: "",
+          createdAt: DateTime.now(),
+          author: false,
+          imageUrl: image.path));
+    }
+  }
+
+  Future<void> pickDocument() async {
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['pdf', 'doc', 'docx', 'txt'], // Allowed file types
+      );
+
+      if (result != null && result.files.isNotEmpty) {
+        final file = result.files.first;
+
+        String? selectedFilePath = file.path;
+
+        // Handle the selected file
+        logD('Selected File: ${file.name}');
+        logD('File Path: ${file.path}');
+
+        widget.chatsNotifier.addChat(ChatMessage(
+          id: 1,
+          text: "",
+          createdAt: DateTime.now(),
+          author: true,
+          doc: selectedFilePath,
+        ));
+      } else {
+        // User canceled the picker
+        logD('No file selected');
+      }
+    } catch (e) {
+      logD('Error picking document: $e');
     }
   }
 
@@ -82,7 +141,8 @@ class _WhatsAppChatBoxState extends State<WhatsAppChatBox>
       ),
       child: Container(
         color: Colors.black12,
-        padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+        padding:
+            const EdgeInsets.only(left: 16, right: 16, bottom: 16, top: 16),
         child: GridView(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -98,7 +158,6 @@ class _WhatsAppChatBoxState extends State<WhatsAppChatBox>
               onTap: () {
                 _toggleAttachmentMenu();
                 _pickImageFromGallery();
-                print("Open Photos");
               },
             ),
             _buildAttachmentOption(
@@ -110,51 +169,11 @@ class _WhatsAppChatBoxState extends State<WhatsAppChatBox>
               },
             ),
             _buildAttachmentOption(
-              icon: Icons.location_on,
-              label: "Location",
-              onTap: () {
-                _toggleAttachmentMenu();
-                print("Share Location");
-              },
-            ),
-            _buildAttachmentOption(
-              icon: Icons.contact_phone,
-              label: "Contact",
-              onTap: () {
-                _toggleAttachmentMenu();
-                print("Share Contact");
-              },
-            ),
-            _buildAttachmentOption(
               icon: Icons.insert_drive_file,
               label: "Documents",
               onTap: () {
                 _toggleAttachmentMenu();
-                print("Open Documents");
-              },
-            ),
-            _buildAttachmentOption(
-              icon: Icons.poll,
-              label: "Poll",
-              onTap: () {
-                _toggleAttachmentMenu();
-                print("Create Poll");
-              },
-            ),
-            _buildAttachmentOption(
-              icon: Icons.payment,
-              label: "Payment",
-              onTap: () {
-                _toggleAttachmentMenu();
-                print("Make Payment");
-              },
-            ),
-            _buildAttachmentOption(
-              icon: Icons.image,
-              label: "Images",
-              onTap: () {
-                _toggleAttachmentMenu();
-                print("Open Images");
+                pickDocument();
               },
             ),
           ],
@@ -191,70 +210,74 @@ class _WhatsAppChatBoxState extends State<WhatsAppChatBox>
 
   @override
   Widget build(BuildContext context) {
-    return BottomAppBar(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              IconButton(
-                icon: const Icon(Icons.add),
-                onPressed: _toggleAttachmentMenu,
-              ),
-              Expanded(
-                child: TextField(
-                  controller: _controller,
-                  decoration: InputDecoration(
-                    isDense: true,
-                    hintText: "Type a message...",
-                    filled: true,
-                    fillColor: Colors.grey[300],
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(30),
-                      borderSide: BorderSide.none,
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(30),
-                      borderSide: BorderSide.none,
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(30),
-                      borderSide: const BorderSide(
-                        color: Colors.blue,
-                        width: 2.0,
-                      ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            IconButton(
+              icon: const Icon(Icons.add),
+              onPressed: _toggleAttachmentMenu,
+            ),
+            Expanded(
+              child: TextField(
+                controller: _controller,
+                decoration: InputDecoration(
+                  isDense: true,
+                  hintText: "Type a message...",
+                  filled: true,
+                  fillColor: Colors.grey[300],
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(30),
+                    borderSide: BorderSide.none,
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(30),
+                    borderSide: BorderSide.none,
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(30),
+                    borderSide: const BorderSide(
+                      color: Colors.blue,
+                      width: 2.0,
                     ),
                   ),
-                  textInputAction: TextInputAction.send,
-                  onTap: () {
-                    _isAttachmentMenuVisible = false;
-                    setState(() {});
-                  },
-                  onSubmitted: (_) =>
-                      _isSendButtonEnabled ? _sendMessage() : null,
                 ),
+                textInputAction: TextInputAction.send,
+                onTap: () {
+                  _isAttachmentMenuVisible = false;
+                  setState(() {});
+                },
+                onSubmitted: (_) => _isSendButtonEnabled
+                    ? _sendMessage(widget.chatsNotifier)
+                    : null,
               ),
-              if (!_isSendButtonEnabled)
-                IconButton(
-                  icon: const Icon(
-                    Icons.camera_alt,
-                  ),
-                  onPressed: () {
-                    _pickImageFromCamera();
-                  },
-                ),
+            ),
+            if (!_isSendButtonEnabled)
               IconButton(
-                icon: Icon(
-                  _isSendButtonEnabled ? Icons.send : Icons.mic,
-                  color: _isSendButtonEnabled ? Colors.blue : null,
+                icon: const Icon(
+                  Icons.camera_alt,
                 ),
-                onPressed: _isSendButtonEnabled ? _sendMessage : () {},
+                onPressed: () {
+                  _pickImageFromCamera();
+                },
               ),
-            ],
-          ),
-          if (_isAttachmentMenuVisible) _buildAttachmentMenu(),
-        ],
-      ),
+            IconButton(
+              icon: Icon(
+                _isSendButtonEnabled ? Icons.send : Icons.mic,
+                color: _isSendButtonEnabled ? Colors.blue : null,
+              ),
+              onPressed: _isSendButtonEnabled
+                  ? () {
+                      _sendMessage(widget.chatsNotifier);
+                    }
+                  : () {},
+            ),
+          ],
+        ),
+        Gap(10),
+        if (_isAttachmentMenuVisible) _buildAttachmentMenu(),
+      ],
     );
   }
 }
